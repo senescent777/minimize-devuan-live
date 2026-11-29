@@ -227,7 +227,7 @@ function e22_config1() {
 	[ -f ${1}/${2} ] && mv ${1}/${2} ${1}/${2}.ÅLD
 
 	#miten se $rat ja -v , saisiko toimimaan josqs?
-	${sr0} --exclude "chromium*" -jcvf ${2} ./xorg.conf* ./.config
+	${sr0} --exclude "chromium*"  --exclude "mozilla*" -jcvf ${2} ./xorg.conf* ./.config
 	csleep 6
 
 	[ -s ${2} ] || exit 99
@@ -277,6 +277,7 @@ function e22_home_pre() {
 	dqb "paks_ok"
 	csleep 1
 
+	#291126:täsät if-blokista oma fktio?
 	if [ ${3} -eq 1 ] && [ -d ${2} ] ; then
 		e22_config1 ~ ${4}
 		${NKVD} ~/${5}		

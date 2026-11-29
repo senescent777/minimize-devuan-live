@@ -151,8 +151,9 @@ case "${mode}" in
 		exit 97
 	;;
 	3|4) 
-		#TODO:main-oksan kanssa testaus josqs (merd2+exp2) (tai 1take olisi kanssa)
-	
+		#VAIH:main-oksan kanssa testaus josqs (merd2+exp2) (tai 1take olisi kanssa)
+		#291126 testien tuotos ehkä toimii (mdatulla kiek0lla)
+
 		[ -v CONF_default_arhcive3 ] || exit 66
 		e22_z1 ${CONF_hashfile3}
 
