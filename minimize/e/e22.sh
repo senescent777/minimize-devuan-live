@@ -23,6 +23,7 @@ function e22_hdr() {
 	fasdfasd ${1}
 
 	dd if=/dev/random bs=12 count=1 > ./rnd
+	#291126:random-tauhqa juuressa, onko hyvä juttu?
 	${sr0} -cvf ${1} ./rnd
 	[ $? -gt 0 ] && exit 60
 }
@@ -485,6 +486,11 @@ function e22_ext() {
 	#${svm} ~/Desktop/merd2.sh ~/Desktop/merd2.sh.ÅLD
 	#${spc} merd2.sh ~/Desktop
 	#... miski muuten pitää merd2 koskea tässä ja toisessa fktiossa?
+	
+	ls -las .
+	dqb "JUST BFOR ${fnid} "
+	csleep 6
+	#fasdfasd ./etc
 
 	for t in $(${fnid} ~ -type f -name merd2.sh | head -n 1) ; do
 		${svm} ${t} ${t}.ÅLD
@@ -508,13 +514,18 @@ function e22_ext() {
 		${spc} ./etc/resolv.conf.new ./etc/resolv.conf.1
 	fi
 
-	#dhclient-kohtaan josqs muutoksia vai ei?
-	${spc} /sbin/dhclient-script ./sbin/dhclient-script.${st}
-	
-	if [ ! -s ./sbin/dhclient-script.1 ] ; then
-		${spc} ./sbin/dhclient-script.new ./sbin/dhclient-script.1
-		ls -las ./sbin
-	fi
+#	#HUOM:"tar -c | tar -x" ILMAN -f saattaisi olla jyvä ieda sbin suhteen
+#NÄMÄ PASKEET PAREMMALLA AJALLA
+#	if [ -s /sbin/dhclient-script ] ; then
+#		#dhclient-kohtaan josqs muutoksia vai ei?
+#		[ -d ./sbin ] || ${smd}  ./sbin 
+#		${spc} /sbin/dhclient-script ./sbin/dhclient-script.${st}
+#	fi
+#
+#	if [ ! -s ./sbin/dhclient-script.1 ] && [ -d ./sbin ] ; then
+#		${spc} ./sbin/dhclient-script.new ./sbin/dhclient-script.1
+#		ls -las ./sbin
+#	fi
 	
 	local c=0	
 
@@ -526,18 +537,45 @@ function e22_ext() {
 		fi
 	fi
 
-	exit
+	#exit
 	${svm} ./etc/apt/sources.list ./etc/apt/sources.list.tmp
 	${svm} ./etc/network/interfaces ./etc/network/interfaces.tmp
 	${spc} /etc/network/interfaces ./etc/network/interfaces.${r}
 
-	${sco} -R root:root ./etc
-	${scm} -R a-w ./etc
-	${sco} -R root:root ./sbin 
-	${scm} -R a-w ./sbin
+	dqb "BFR REQW"
+	csleep 1
 
-	${srat} -rvf ${1} ./etc ./sbin
+	#reqwreqw  ./etc
+	${sco} -R root:root ./etc
+	#findin kanssa parempi? entä reqwreqw? eivielä inakaan
+	${scm} -R a-w ./etc
+
+	dqb "aftr reqw"
+	csleep 1
+
+	fasdfasd ${1}
+	ls -las ${1}
+	csleep 5
+
+#	dqb "JUST BEFOPRE \\SINB()"
+#	csleep 5
+#
+#	#tähänkö kaatui fktion suoritus? ehlöei
+#	if [ -d ./sbin ] ; then
+#		${sco} -R root:root ./sbin 
+#		${scm} -R a-w ./sbin
+#		${srat} -rvf ${1} ./sbin
+#	fi
+#
+#	ls -las ${1}
+#	csleep 10
+
+	dqb "SOON: ${sr0} -rvf ${1} ./etc"
+	csleep 5
+
+	${sr0} -rvf ${1} ./etc
 	echo $?
+	csleep 10
 	local f
 
 	c=$(${srat} -tf ${1} | grep resolv.conf.${st} | wc -l)

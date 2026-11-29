@@ -124,8 +124,11 @@ fi
 [ -z "${tgtfile}" ] && exit 98
 csleep 1
 [ -d ${d0}/${tgtfile} ] && exit 64
-
 e22_hdr ${tgtfile}
+
+#ls -las ${tgtfile}
+#tar -tf ${tgtfile}
+#csleep 6
 
 #VAIH:sifd-kikkailut jnkin vivun tai konf-option taakse
 if [ ! -v CONF_zzz ] ; then 

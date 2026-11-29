@@ -1036,9 +1036,13 @@ function fasdfasd() {
 	${scm} 0644 ${1}
 }
 
+#TODO:jtkossa sallimaan myös hmistot?
 function reqwreqw() {
+	dqb "reqwreqw) ${1}  ))"
+
 	[ -z "${1}" ] && exit 99
 	[ -f ${1} ] || exit 100
+
 	${sco} 0:0 ${1}
 	${scm} a-w ${1}
 }
