@@ -10,19 +10,20 @@
 
 -----------------------------------------------------------
 
-- e/export2.sh can be used to make a tar ($archive)  out of this project with 0 as first param. 
-	On the other hand 1 as first param makes an upgrade-package for dpkg to install
+- e/export2.sh can be used to make a tar ($archive)  out of this project (modes 3 or 4). 
+	On the other hand u as first param makes an upgrade-package for dpkg to install
 
 - import2.sh 
 	is a shortcut for installing more recent version of this project into a running live distro
 	it can also be used to install upgrades to .deb packages
+	(sq-rot does most of the "heavy lifting" though)
 
 - merd2.sh
-  is supposed to fetch the most recent version of this project from github
+  is supposed to fetch the most recent version of this project from github , maybe it works
 
 - generic_pt2.sh removes little more packages.
-  If you want even lighter filesystem.squashfs , then
-	squ.ash in another repository can be used to make that .squashfs from / - partition
+  If you want even lighter root filesystem( filesystem.squashfs) , then
+	squ.ash in another repository can be used to make that happen
 
 
 - about all those .desktop-files under 1c0ns: i have started to work on them, maybe part of them are already doing what they're supposed to
@@ -30,15 +31,14 @@
 - /o/b/mutilatetc.bash
   	If there's problem with DNS, this script may fix that. 
 	It can be used to change the network configuration to use plain-old-DNS... and that's all, folks.
-  There is something going on with Daedalus/stubby/dnsmasq that i have to figure out
+  There is something going on with daedalus/stubby/dnsmasq that i have to figure out some day. 
 
-	
+	tlb.bash does some necessary things w/ iptables 
 
-- omega.sh removes "Ubuntu-style sudo". Potentially dangerous.
+- omega.sh removes "Ubuntu-style sudo". Potentially dangerous. (omega.sh can also be used to remove slim.)
 - wrapper.sh is supposed to become a wrapper around some of these scripts
-- 
-P.S. there may be some problems with access rights.  Should not happen that often anymore. 
-But if it does, invocation "chmod 0755 *.sh;chmod 0755 $distro;chmod 0644 $distro/conf*;chmod 0755 $distro/*.sh" helps.
+  
+
 
 
 
