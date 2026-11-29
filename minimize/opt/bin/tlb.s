@@ -1,7 +1,7 @@
 #"Se Suuri Mölinä" jos resolv.conf puuttuu
 if [ ! -f /etc/resolv.conf ] ; then
-	echo "ULIULIULI 666"
-	sleep 99
+	echo "ULIULIULI 666: HSOULD MUTILATETC.BASH W/ PARAMS"
+	exit 99
 else
 	cat /etc/resolv.conf
 	sleep 9

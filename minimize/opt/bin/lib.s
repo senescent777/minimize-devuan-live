@@ -1,5 +1,5 @@
 
-#281126:josko jo vähitellen, sillä ehdolla että tlb.bash saatavilla sekä ajokelpoinen
+#281126:josko jo vähitellen(yoimisi), sillä ehdolla että tlb.bash saatavilla sekä ajokelpoinen
 
 if [ -v CONF_env ] && [ "${CONF_env}" == "TOOR" ] ; then
         odio=""
@@ -48,48 +48,46 @@ function ocs() {
 #TODO?:/etc/rcS.d alaiset linkit, saisiko niitä starttaamaan sen tables-persistentin 
 
 function check_bin_0() {
-for x in iptables ip6tables iptables-restore ip6tables-restore gpg chmod chown mv rm ln ; do
-	ocs ${x}
-	tlah $?
-done
+	for x in iptables ip6tables iptables-restore ip6tables-restore gpg chmod chown mv rm ln ; do
+		ocs ${x}
+		tlah $?
+	done
 
-ipt=$(${odio} which iptables)
-ip6t=$(${odio} which ip6tables)
-iptr=$(${odio} which iptables-restore)
-ip6tr=$(${odio} which ip6tables-restore)
+	ipt=$(${odio} which iptables)
+	ip6t=$(${odio} which ip6tables)
+	iptr=$(${odio} which iptables-restore)
+	ip6tr=$(${odio} which ip6tables-restore)
 
-
-
-case "${CONF_algo}" in
-	sha256)
-		sah6=$(${odio} which sha256sum)
-	;;
-	sha512)
-		sah6=$(${odio} which sha512sum)
-	;;
-esac
-
-ocs ${sah6}
-
-#olisi se ocs() ni tässä ei pakko tarkistaa 
-sco=$(${odio} which chown)
-
-scm=$(${odio} which chmod)
-
-sco="${odio} ${sco} "
-scm="${odio} ${scm} "	
-
-slinky=$(${odio} which ln)
-slinky="${odio} ${slinky} -s "
-svm=$(${odio} which mv)
-svm="${odio} ${svm} "
-smr=$(${odio} which rm)	
-smr="${odio} ${smr} "
-
-fnid=$(${odio} which find)
-fnid="${odio} ${fnid}"
-whack=$(${odio} which pkill)
-whack="${odio} ${whack} --signal 9 "
+	case "${CONF_algo}" in
+		sha256)
+			sah6=$(${odio} which sha256sum)
+		;;
+		sha512)
+			sah6=$(${odio} which sha512sum)
+		;;
+	esac
+	
+	ocs ${sah6}
+	
+	#olisi se ocs() ni tässä ei pakko tarkistaa 
+	sco=$(${odio} which chown)
+	
+	scm=$(${odio} which chmod)
+	
+	sco="${odio} ${sco} "
+	scm="${odio} ${scm} "	
+	
+	slinky=$(${odio} which ln)
+	slinky="${odio} ${slinky} -s "
+	svm=$(${odio} which mv)
+	svm="${odio} ${svm} "
+	smr=$(${odio} which rm)	
+	smr="${odio} ${smr} "
+	
+	fnid=$(${odio} which find)
+	fnid="${odio} ${fnid}"
+	whack=$(${odio} which pkill)
+	whack="${odio} ${whack} --signal 9 "
 }
 
 check_bin_0

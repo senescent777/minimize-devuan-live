@@ -1,31 +1,32 @@
 
-#TODO?:tämä kijastoon? fkfiota qtsuvan rivin kanssa? tai oikeastaan gf-sah6-gh  
-function gf() {
-
-	[ -z "${1}" ] && exit 103
-	local c2
-
-	if [ -z "${2}" ] ; then
-		c2=$(${fnid} ${1} -type d -not -user 0 | wc -l)
-	else
-		dqb "fnid ${1} -name ${2} -type d -not \$smthing"
-		c2=$(${fnid} ${1} -name "${2}*" -type d -not -user 0 | wc -l)
-	fi
-
-	[ ${c2} -gt 0 ] && exit 104
-
-	if [ -z "${2}" ] ; then
-		c2=$(${fnid} ${1} -type d -not -group 0 | wc -l)
-	else
-		c2=$(${fnid} ${1} -name "${2}*" -type d -not -group 0 | wc -l)
-	fi
-
-	[ ${c2} -gt 0 ] && exit 105
-}
-
+#VAIH:tämä kijastoon? fkfiota qtsuvan rivin kanssa? tai oikeastaan gf-sah6-gh  
+#function gf() {
+#
+#	[ -z "${1}" ] && exit 103
+#	local c2
+#
+#	if [ -z "${2}" ] ; then
+#		c2=$(${fnid} ${1} -type d -not -user 0 | wc -l)
+#	else
+#		dqb "fnid ${1} -name ${2} -type d -not \$smthing"
+#		c2=$(${fnid} ${1} -name "${2}*" -type d -not -user 0 | wc -l)
+#	fi
+#
+#	[ ${c2} -gt 0 ] && exit 104
+#
+#	if [ -z "${2}" ] ; then
+#		c2=$(${fnid} ${1} -type d -not -group 0 | wc -l)
+#	else
+#		c2=$(${fnid} ${1} -name "${2}*" -type d -not -group 0 | wc -l)
+#	fi
+#
+#	[ ${c2} -gt 0 ] && exit 105
+#}
+#
 gf ${CONF_hashfile3}
 
-#TODO:basename.- ja dirname- juttuja tuohon alle nyt ei hyvin
+echo "TODO:basename.- ja dirname- juttuja tuohon alle nyt ei hyvin"
+sleep 5
 #gh-itin-fnid-jutut mielellään siinä järjestyksessä että tablesin ehtii oikaista tarvottaessa
 
 #chattrin kanssa käviSi ktevämmin, lisäksi pitäisi reagoida jyrkemmin?
@@ -44,33 +45,33 @@ c3=$(${fnid}  ${CONF_dir2} -name "zxcv*" -type f -perm /o+r,g+r | wc -l)
 
 ${odio} ${sah6} --ignore-missing -c ${CONF_hashfile3}
 [ $? -eq 0 ] || exit 108
-#TODO:tähän asti -> lib jatkossa?
-
-function gh() {
-#	dqb "gh ${1} , ${2} ; ###"
-#	csleep 1
-
-	[ -z "${1}" ] && exit 108
-	local c2
-	dqb "hg.raps.0kj"
-
-	if [ -z "${2}" ] ; then
-		c2=$(${fnid} ${1} -type f  -not -user 0 | wc -l)
-	else
-		dqb "${fnid} ${1} -type f -name "
-		c2=$(${fnid} ${1} -type f -name "${2}*" -not -user 0 | wc -l)
-	fi
-
-	[ ${c2} -gt 0 ] && exit 106
-
-	if [ -z "${2}" ] ; then
-		c2=$(${fnid} ${1} -type f -not -group 0 | wc -l)
-	else
-		c2=$(${fnid} ${1} -type f -name "${2}*" -not -group 0 | wc -l)
-	fi
-
-	[ ${c2} -gt 0 ] && exit 107
-}
+#VAIH:tähän asti -> lib jatkossa?
+#
+#function gh() {
+##	dqb "gh ${1} , ${2} ; ###"
+##	csleep 1
+#
+#	[ -z "${1}" ] && exit 108
+#	local c2
+#	dqb "hg.raps.0kj"
+#
+#	if [ -z "${2}" ] ; then
+#		c2=$(${fnid} ${1} -type f  -not -user 0 | wc -l)
+#	else
+#		dqb "${fnid} ${1} -type f -name "
+#		c2=$(${fnid} ${1} -type f -name "${2}*" -not -user 0 | wc -l)
+#	fi
+#
+#	[ ${c2} -gt 0 ] && exit 106
+#
+#	if [ -z "${2}" ] ; then
+#		c2=$(${fnid} ${1} -type f -not -group 0 | wc -l)
+#	else
+#		c2=$(${fnid} ${1} -type f -name "${2}*" -not -group 0 | wc -l)
+#	fi
+#
+#	[ ${c2} -gt 0 ] && exit 107
+#}
 
 function itin2 {
 	dqb "nirrti"
