@@ -161,3 +161,50 @@ p3r1m3tr
 #... ehkä viitsisi includoida o/b alaisissa skripteissä jnkn kirjaston sikäli mikäli sisältö tyarkistetaan ensin
 #gp,gh-kikkailuja myös?
 
+unction gf() {
+
+	[ -z "${1}" ] && exit 103
+	local c2
+
+	if [ -z "${2}" ] ; then
+		c2=$(${fnid} ${1} -type d -not -user 0 | wc -l)
+	else
+		dqb "fnid ${1} -name ${2} -type d -not \$smthing"
+		c2=$(${fnid} ${1} -name "${2}*" -type d -not -user 0 | wc -l)
+	fi
+
+	[ ${c2} -gt 0 ] && exit 104
+
+	if [ -z "${2}" ] ; then
+		c2=$(${fnid} ${1} -type d -not -group 0 | wc -l)
+	else
+		c2=$(${fnid} ${1} -name "${2}*" -type d -not -group 0 | wc -l)
+	fi
+
+	[ ${c2} -gt 0 ] && exit 105
+}
+
+
+function gh() {
+
+	[ -z "${1}" ] && exit 108
+	local c2
+	dqb "hg.raps.0kj"
+
+	if [ -z "${2}" ] ; then
+		c2=$(${fnid} ${1} -type f  -not -user 0 | wc -l)
+	else
+		dqb "${fnid} ${1} -type f -name "
+		c2=$(${fnid} ${1} -type f -name "${2}*" -not -user 0 | wc -l)
+	fi
+
+	[ ${c2} -gt 0 ] && exit 106
+
+	if [ -z "${2}" ] ; then
+		c2=$(${fnid} ${1} -type f -not -group 0 | wc -l)
+	else
+		c2=$(${fnid} ${1} -type f -name "${2}*" -not -group 0 | wc -l)
+	fi
+
+	[ ${c2} -gt 0 ] && exit 107
+}
