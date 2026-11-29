@@ -34,6 +34,10 @@ function parse_opts_1() {
 	esac
 }
 
+CONF_lib=common_lib.sh
+[ -v CONF_lib ] || exit 38
+[ -z "${CONF_lib}" ] && exit 39
+
 function parse_opts_2() {
 	if [ -z "${tgtfile}" ] ; then
 		if [ "${2}" != "-v" ] ; then			
@@ -42,8 +46,8 @@ function parse_opts_2() {
 	fi
 }
 
-if [ -x ${d0}/common_lib.sh ] ; then
-	. ${d0}/common_lib.sh
+if [ -x ${d0}/${CONF_lib} ] ; then
+	. ${d0}/${CONF_lib}
 else
 	exit 5
 fi
