@@ -75,8 +75,12 @@ function fallback() { #tarpeellinen? no lis lib.-sh hukataan ni eghkä, muistutt
 	exit 59
 }
 
-if [ -x ${d0}/common_lib.sh ] ; then
-	. ${d0}/common_lib.sh
+CONF_lib=common_lib.sh
+[ -v CONF_lib ] || exit 38
+[ -z "${CONF_lib}" ] && exit 39
+
+if [ -x ${d0}/${CONF_lib} ] ; then
+	. ${d0}/${CONF_lib}
 else
 	echo "MAYBE chmod a+x YOU-KONW-WTAH"
 	exit 57
@@ -120,8 +124,11 @@ fi
 [ -z "${tgtfile}" ] && exit 98
 csleep 1
 [ -d ${d0}/${tgtfile} ] && exit 64
-
 e22_hdr ${tgtfile}
+
+#ls -las ${tgtfile}
+#tar -tf ${tgtfile}
+#csleep 6
 
 #VAIH:sifd-kikkailut jnkin vivun tai konf-option taakse
 if [ ! -v CONF_zzz ] ; then 
@@ -152,8 +159,8 @@ case "${mode}" in
 	;;
 	3|4) 
 		#VAIH:main-oksan kanssa testaus josqs (merd2+exp2) (tai 1take olisi kanssa)
-		#291126 testien tuotos ehkä toimii (mdatulla kiek0lla)
-
+	
+		#TODO:7th-oksan kanssa myös jnknlaiset testit (4 ja e)
 		[ -v CONF_default_arhcive3 ] || exit 66
 		e22_z1 ${CONF_hashfile3}
 
