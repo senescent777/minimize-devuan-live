@@ -11,6 +11,8 @@ spc=$(which cp)
 n=$(whoami)
 par3=""
 
+#291126:pitäisiköhän tar olla mukana CB_LIST1:sessä?
+
 if [ $# -gt 1 ] ; then
 	if [ ${2} -eq 1 ] ; then
 		

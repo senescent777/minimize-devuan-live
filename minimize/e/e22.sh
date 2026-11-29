@@ -227,7 +227,7 @@ function e22_config1() {
 	cd ${1}
 	[ -f ${1}/${2} ] && mv ${1}/${2} ${1}/${2}.ÅLD
 
-	#miten se $rat ja -v , saisiko toimimaan josqs?
+	#miten se $srat ja -v , saisiko toimimaan josqs?
 	${sr0} --exclude "chromium*" --exclude "mozilla*" -jcvf ${2} ./xorg.conf* ./.config
 	csleep 6
 
@@ -256,6 +256,7 @@ function e22_settings() {
 	.  ${1}/${3}
 	[ -f ${1}/${2} ] && mv ${1}/${2} ${1}/${2}.ÅLD
 
+	#291126:exp_prof() fktiosta jos sen randomin lisäyksen pois?
 	exp_prof ${1}/${2} default-esr
 	[ -s ${1}/${2} ] || exit 32
 	local t
@@ -288,14 +289,16 @@ function e22_home_pre() {
 	#291126:vissiin riittää tuo e_f()
 	e_final
 	
-	#VAIH?:pitäisi kai miettiä vähän, $d/$conf_dir2 alta ne .s tarkistuksien alaiseksi se kantava idea
+	#DONE?:pitäisi kai miettiä vähän, $d/$conf_dir2 alta ne .s tarkistuksien alaiseksi se kantava idea
 	#e22_home() ja e22_z3() liittyisivät aiheeseen
 
 	#291126:turha exclude jo? miten nykyään pitäisi mennä rajauksien?
 	${scm} -R a+r ${CONF_DIR2}
-	${sr0} --exclude "changedns*"  --exclude "*.sh" -rvf ${1} ${CONF_DIR2}
+	${sr0} --exclude "changedns*" --exclude "*.sh" -rvf ${1} ${CONF_DIR2}
 	csleep 10
-	#TODO:scm takaisinp kanssa
+
+	#TODO:scm takaisinp kanssa (taisiis teatsua lähinnä)
+	${scm} -R a-r ${CONF_DIR2}
 
 	dqb "2ND GALF OF HOME_PRE"
 	csleep 1
@@ -588,8 +591,8 @@ function e22_ext() {
 	[ ${c} -gt 0 ] || exit 97
 #	echo $?
 #	
-#	#VAIH:voisiko nämä kikkailut jo poistaa? "-not - name" siis
-#	#VAIH:fnid() ?
+#	#DONE?:voisiko nämä kikkailut jo poistaa? "-not - name" siis
+#	#DONE?:fnid() ?
 
 	for f in $(${fnid} ./etc -type f ) ; do #-not -name "interfaces.*" -and -not -name "resolv.*"
 		${sah6} ${f} >> ${4}
@@ -959,6 +962,7 @@ function e22_sarram() {
 
 	dqb "XR0G"
 	csleep 1
+	#291126:pitäisiköhän tar olla mukana CB_LIST1:sessä?
 
 	for f in $(${odio} find /etc -type f -name "xorg*" -and -not -name "*.202*" ) ; do
 		${scm} a+r ${f}
@@ -972,7 +976,8 @@ function e22_sarram() {
 	csleep 1
 
 	for f in $(${odio} find /etc -type f -name "${2}*" -and -not -name "*.202*" ) ; do
-		${scm} a+r ${f} #291126:TÄLLÄAISEN TURHAN JA HAIATALLISEN KIKKAILUN VOISI VÄLTTÄÄ KUNMHAN VAIN SRAT TOIMISI!!!
+		${scm} a+r ${f}
+		#291126:TÄLLAISEN TURHAN JA HAITALLISEN KIKKAILUN VOISI VÄLTTÄÄ KUNMHAN VAIN SRAT TOIMISI!!! (liikaa tauhaa /e/s.d alla aiheuttaa?)
 		${sr0} -rvf ${1} ${f}
 		csleep 1
 
@@ -980,8 +985,9 @@ function e22_sarram() {
 	done
 
 	${sr0} -rvf ${1} /etc/X11/default-display-manager
-	#VAIH:jatkossa haetaan jostain muualta? ts kovolangoitettuja juttuja vähemmäksi ($d0 parempi?)
+	#VAIH:jatkossa haetaan jostain muualta? ts kovolangoitettuja juttuja (glob mjat parempi?) vähemmäksi ($d0 parempi?)
 	#DONE?:jotain kautta ne ./o/b/*.s - jutskat mukaan	
+	#HUOM. /o/b/*.bash kanssa taas on juttuja, tunnetusti g_doit -> sss()
 
 	for f in $(find ${d0} -type f -name "*pkgs*" -or -name "*.s" | grep -v OLD | grep -v old) ; do 
 		${sah6} ${f} >> ${3}

@@ -130,6 +130,8 @@ e22_hdr ${tgtfile}
 #tar -tf ${tgtfile}
 #csleep 6
 
+[ -v CONF_iface ] || echo "SHOULD COMPLAIN ABT MISSING IFACE"
+
 #VAIH:sifd-kikkailut jnkin vivun tai konf-option taakse
 if [ ! -v CONF_zzz ] ; then 
 	dqb "sifd soon"
@@ -159,8 +161,10 @@ case "${mode}" in
 	;;
 	3|4) 
 		#VAIH:main-oksan kanssa testaus josqs (merd2+exp2) (tai 1take olisi kanssa)
-	
-		#TODO:7th-oksan kanssa myös jnknlaiset testit (4 ja e)
+		#291126.1:1take- ja 7thson - oksien kanssa vissin jollain lailla toimasi "exp2 4" output (modattu kiekko)
+		#291126.2:1take-oksan kanssa merd-testi uusiksi varm vuoksi 
+
+		#VAIH:7th-oksan kanssa myös jnknlaiset testit (4 menossa ja e)
 		[ -v CONF_default_arhcive3 ] || exit 66
 		e22_z1 ${CONF_hashfile3}
 
