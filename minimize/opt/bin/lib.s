@@ -1,5 +1,4 @@
-echo "VAIH:PITÄISI VARMISTAA IHAN AIKUISTEN OIKEASTI ETTÄ ACCEPT-TILANTEESEEN EI PERKELE JÄÄDÄ!!!!!"
-sleep 10
+
 #281126:josko jo vähitellen, sillä ehdolla että tlb.bash saatavilla sekä ajokelpoinen
 
 if [ -v CONF_env ] && [ "${CONF_env}" == "TOOR" ] ; then
@@ -20,8 +19,8 @@ dqb "odio: ${odio}"
 
 function tlah() {
 	if [ ${1} -gt 0 ] ; then
-		echo "SHOULD / sb1n / h4lt npow"
-		sleep 20
+		dqb "SHOULD / sb1n / h4lt npow"
+		sleep 10
 		[ ${debug} -eq 1 ] || /sbin/halt
 	fi
 }
@@ -33,22 +32,22 @@ function ocs() {
 
 	if [ y"${tmp2}" == "y" ] ; then
 		dqb "KAKKA-HÄTÄ ${1} "
-		echo "SHOULD H n C F NOW!!!"
-		sleep 20
+		dqb "SHOULD H n C F NOW!!!"
+		sleep 10
 		exit 82
 	fi
 
 	if [ ! -x ${tmp2} ] ; then
-		echo "SHOULD HCF() NOW"
-		sleep 20
+		dqb "SHOULD HCF() NOW"
+		sleep 10
 		exit 77
 	fi
 }
 
-
 #TODO?:jokin loivennus jos /sbin/ifconfig listaa vain lo-ifacen? tai "ip link show | grep up | ec -l" jotenkin
 #TODO?:/etc/rcS.d alaiset linkit, saisiko niitä starttaamaan sen tables-persistentin 
 
+function check_bin_0() {
 for x in iptables ip6tables iptables-restore ip6tables-restore gpg chmod chown mv rm ln ; do
 	ocs ${x}
 	tlah $?
@@ -58,6 +57,40 @@ ipt=$(${odio} which iptables)
 ip6t=$(${odio} which ip6tables)
 iptr=$(${odio} which iptables-restore)
 ip6tr=$(${odio} which ip6tables-restore)
+
+
+
+case "${CONF_algo}" in
+	sha256)
+		sah6=$(${odio} which sha256sum)
+	;;
+	sha512)
+		sah6=$(${odio} which sha512sum)
+	;;
+esac
+
+ocs ${sah6}
+
+#olisi se ocs() ni tässä ei pakko tarkistaa 
+sco=$(${odio} which chown)
+
+scm=$(${odio} which chmod)
+
+sco="${odio} ${sco} "
+scm="${odio} ${scm} "	
+
+slinky=$(${odio} which ln)
+slinky="${odio} ${slinky} -s "
+svm=$(${odio} which mv)
+svm="${odio} ${svm} "
+smr=$(${odio} which rm)	
+smr="${odio} ${smr} "
+
+fnid=$(${odio} which find)
+fnid="${odio} ${fnid}"
+whack=$(${odio} which pkill)
+whack="${odio} ${whack} --signal 9 "
+}
 
 csleep 1
 dqb "0 cc of \??? intravenompously stat"
@@ -112,25 +145,6 @@ tlah ${c}
 dqb "accept that"
 csleep 1
 
-case "${CONF_algo}" in
-	sha256)
-		sah6=$(${odio} which sha256sum)
-	;;
-	sha512)
-		sah6=$(${odio} which sha512sum)
-	;;
-esac
-
-ocs ${sah6}
-
-#olisi se ocs() ni tässä ei pakko tarkistaa 
-sco=$(${odio} which chown)
-
-scm=$(${odio} which chmod)
-
-sco="${odio} ${sco} "
-scm="${odio} ${scm} "	
-
 function p3r1m3tr() {
 	${scm} 0400 /etc/iptables/*
 	${scm} 0550 /etc/iptables
@@ -140,19 +154,8 @@ function p3r1m3tr() {
 }
 
 p3r1m3tr
-slinky=$(${odio} which ln)
-slinky="${odio} ${slinky} -s "
-svm=$(${odio} which mv)
-svm="${odio} ${svm} "
-smr=$(${odio} which rm)	
-smr="${odio} ${smr} "
 
 #TODO:jotain sha-gpg-tarq näille main?
 #... ehkä viitsisi includoida o/b alaisissa skripteissä jnkn kirjaston sikäli mikäli sisältö tyarkistetaan ensin
 #gp,gh-kikkailuja myös?
-#check_bin:_0() olisi hyvä vilkaista
 
-fnid=$(${odio} which find)
-fnid="${odio} ${fnid}"
-whack=$(${odio} which pkill)
-whack="${odio} ${whack} --signal 9 "
