@@ -1,4 +1,4 @@
-#"Se Suuri Mölinä" jos resolv.conf puuttuu
+#"Se Suuri Mölinä" jos resolv.conf puuttuu (ennen vai jÄlkeen -z ?)
 if [ ! -f /etc/resolv.conf ] ; then
 	echo "ULIULIULI 666: HSOULD MUTILATETC.BASH W/ PARAMS"
 	exit 99

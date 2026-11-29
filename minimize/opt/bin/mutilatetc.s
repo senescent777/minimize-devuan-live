@@ -1,78 +1,4 @@
 
-#VAIH:tämä kijastoon? fkfiota qtsuvan rivin kanssa? tai oikeastaan gf-sah6-gh  
-#function gf() {
-#
-#	[ -z "${1}" ] && exit 103
-#	local c2
-#
-#	if [ -z "${2}" ] ; then
-#		c2=$(${fnid} ${1} -type d -not -user 0 | wc -l)
-#	else
-#		dqb "fnid ${1} -name ${2} -type d -not \$smthing"
-#		c2=$(${fnid} ${1} -name "${2}*" -type d -not -user 0 | wc -l)
-#	fi
-#
-#	[ ${c2} -gt 0 ] && exit 104
-#
-#	if [ -z "${2}" ] ; then
-#		c2=$(${fnid} ${1} -type d -not -group 0 | wc -l)
-#	else
-#		c2=$(${fnid} ${1} -name "${2}*" -type d -not -group 0 | wc -l)
-#	fi
-#
-#	[ ${c2} -gt 0 ] && exit 105
-#}
-#
-gf ${CONF_hashfile3}
-
-echo "TODO:basename.- ja dirname- juttuja tuohon alle nyt ei hyvin"
-sleep 5
-#gh-itin-fnid-jutut mielellään siinä järjestyksessä että tablesin ehtii oikaista tarvottaessa
-
-#chattrin kanssa käviSi ktevämmin, lisäksi pitäisi reagoida jyrkemmin?
-c3=$(${fnid} ${CONF_dir2} -name "zxcv*" -type f -perm /o+w,g+w,u+w | wc -l)
-[ ${c3} -gt 0 ] && exit 105
-c3=$(${fnid}  ${CONF_dir2} -name "zxcv*" -type f -perm /o+r,g+r | wc -l)
-[ ${c3} -gt 0 ] && exit 106
-
-#vähän kiikun kaakun onko fiksua sudottaa noita ao. komentoja , gg tilapäisesti jemmaan 280326
-#if [ ! -z "${gg}" ] ; then
-#	if [ -x ${gg} ] ; then
-#		${odio} ${gg} --verify ${CONF_hashfile3}.sig
-#		[ $? -eq 0 ] || exit 107
-#	fi
-#fi
-
-${odio} ${sah6} --ignore-missing -c ${CONF_hashfile3}
-[ $? -eq 0 ] || exit 108
-#VAIH:tähän asti -> lib jatkossa?
-#
-#function gh() {
-##	dqb "gh ${1} , ${2} ; ###"
-##	csleep 1
-#
-#	[ -z "${1}" ] && exit 108
-#	local c2
-#	dqb "hg.raps.0kj"
-#
-#	if [ -z "${2}" ] ; then
-#		c2=$(${fnid} ${1} -type f  -not -user 0 | wc -l)
-#	else
-#		dqb "${fnid} ${1} -type f -name "
-#		c2=$(${fnid} ${1} -type f -name "${2}*" -not -user 0 | wc -l)
-#	fi
-#
-#	[ ${c2} -gt 0 ] && exit 106
-#
-#	if [ -z "${2}" ] ; then
-#		c2=$(${fnid} ${1} -type f -not -group 0 | wc -l)
-#	else
-#		c2=$(${fnid} ${1} -type f -name "${2}*" -not -group 0 | wc -l)
-#	fi
-#
-#	[ ${c2} -gt 0 ] && exit 107
-#}
-
 function itin2 {
 	dqb "nirrti"
 	local c
@@ -102,9 +28,9 @@ function itin2 {
 }
 
 itin2
+#VAIH:tähän asti -> lib jatkossa?
 
 function clouds_pp1() {
-#	dqb "#c.pp.1  ( ${1} )"
 	local f
 	local c0
 
@@ -128,6 +54,7 @@ function clouds_pp1() {
 	done
 
 #280326:toistaiseksi jemmaan dhslcient-skriptiin sekaantuminen kunnes miettinyt vähän
+#joko jo vähitellen 12/26?
 #	c0=$(${fnid} /sbin -type f -name "dhclient-script.*" | wc -l)
 #	#
 #	#if [ -s /sbin/dhclient-script.1 ] || [ -s /sbin/dhclient-script.0 ] ; then 
@@ -142,26 +69,14 @@ function clouds_pp1() {
 	else
 		${svm} /etc/network/interfaces /etc/network/interfaces.OLD
 	fi
-
-#	csleep 1
-#	dqb "...done"
 }
 
 function clouds_pre() {
-#	dqb "cdns.clouds_pre( ${1}, ${2} )"
-#	csleep 1
-
 	clouds_pp1
 	csleep 1
-
-#	dqb "... done"
 }
 
 function clouds_post() {
-#	dqb "cdns.clouds_post() "
-#	dqb "scm= ${scm}"
-#	dqb "sco =${sco}"
-#
 	csleep 1
 	local f
 
@@ -242,3 +157,5 @@ sleep 10
 #=================fktiån ulkopuolella olivat nuo 3 riviä==================================================
 
 clouds_post
+ls -las /etc/resolv*
+sleep 5

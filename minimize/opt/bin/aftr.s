@@ -59,7 +59,7 @@ function clouds_case1_1() {
 }
 
 if [ -s /etc/resolv.conf ] ; then
-	#nykyään näin (tr olisi kai keksitty, jos haluaa katsia sutrhia)	
+	#nykyään näin (tr olisi myös keksitty, jos haluaa katsia sutrhia)	
 	for s in $(cat /etc/resolv.conf | grep names | grep -v 127. | awk '{print $2}') ; do 
 		dda_snd ${s}
 	done

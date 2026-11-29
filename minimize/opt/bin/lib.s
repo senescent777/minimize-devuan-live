@@ -1,5 +1,7 @@
 
-#281126:josko jo vähitellen(yoimisi), sillä ehdolla että tlb.bash saatavilla sekä ajokelpoinen
+#281126:josko jo vähitellen(Toimisi), tablesin pakotus , sillä ehdolla että tlb.bash saatavilla sekä ajokelpoinen
+debug=1
+#TODO:jatkossa debg-mja konftdstosta
 
 if [ -v CONF_env ] && [ "${CONF_env}" == "TOOR" ] ; then
         odio=""
@@ -88,6 +90,7 @@ function check_bin_0() {
 	fnid="${odio} ${fnid}"
 	whack=$(${odio} which pkill)
 	whack="${odio} ${whack} --signal 9 "
+	gg=$(${odio} which gpg)
 }
 
 check_bin_0
@@ -182,7 +185,6 @@ function gf() {
 	[ ${c2} -gt 0 ] && exit 105
 }
 
-
 function gh() {
 
 	[ -z "${1}" ] && exit 108
@@ -206,3 +208,37 @@ function gh() {
 
 	[ ${c2} -gt 0 ] && exit 107
 }
+
+gf ${CONF_hashfile3}
+echo "DONE?:nuo dirname- basename- jutut VÄHITELLEN?"
+sleep 2
+
+#gh-itin-fnid-jutut mielellään siinä järjestyksessä että tablesin ehtii oikaista tarvottaessa
+aa=$(dirname ${CONF_hashfile3})
+ab=$(basename ${CONF_hashfile3} )
+
+#chattrin kanssa käviSi ktevämmin, lisäksi pitäisi reagoida jyrkemmin?
+c3=$(${fnid} ${aa} -name "${ab}*" -type f -perm /o+w,g+w,u+w | wc -l)
+#[ ${c3} -gt 0 ] && echo "SHOULD exit 105"
+tlah ${c3}
+
+c3=$(${fnid} ${aa} -name "${ab}*" -type f -perm /o+r,g+r | wc -l)
+#[ ${c3} -gt 0 ] && echo "SHOULD exit 106"
+tlah ${c3}
+#VAIH:ehdollinen exit jatkossa
+
+unset aa
+unset ab
+
+#vähän kiikun kaakun onko fiksua sudottaa noita ao. komentoja , gg tilapäisesti jemmaan 280326 (pois jo 12/236?)
+#if [ ! -z "${gg}" ] ; then
+#	if [ -x ${gg} ] ; then
+		${odio} ${gg} --verify ${CONF_hashfile3}.sig
+		tlah $?
+#		[ $? -eq 0 ] || exit 107
+#	fi
+#fi
+#
+${odio} ${sah6} --ignore-missing -c ${CONF_hashfile3}
+#[ $? -eq 0 ] || exit 108
+tlah $?
