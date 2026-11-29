@@ -286,11 +286,12 @@ function e22_home_pre() {
 	#261126:riittää tuo e_f() ? vaiko lisää renkkaamista?
 	e_final
 	
-	#TODO:pitäisi kai miettiä vähän, $d/$conf_dir2 alta ne .s tarkistuksien alaiseksi se kantava idea
+	#VAIH?:pitäisi kai miettiä vähän, $d/$conf_dir2 alta ne .s tarkistuksien alaiseksi se kantava idea
 	#e22_home() ja e22_z3() liittyisivät aiheeseen
 
 	#161026:turha exclude jo? mitern nykyään pitäisi mennä rajauksien?
 	${srat} --exclude "changedns*" -rvf ${1} ${CONF_DIR2}
+	sleep 10
 
 	for t in $(find ~ -type f -name merd2.sh | head -n 1) ; do
 		${srat} -rvf ${1} ${t}
@@ -526,9 +527,10 @@ function e22_ext() {
 	[ ${c} -gt 0 ] || exit 97
 	echo $?
 	
-	#TODO:voisiko näkä kikkailut jo poistaa? "-not - name" siis
-	#TODO:fnid() ?
-	for f in $(find ./etc -type f -not -name "interfaces.*" -and -not -name "resolv.*") ; do
+	#VAIH:voisiko nämä kikkailut jo poistaa? "-not - name" siis
+	#VAIH:fnid() ?
+
+	for f in $(${fnid} ./etc -type f ) ; do #-not -name "interfaces.*" -and -not -name "resolv.*"
 		${sah6} ${f} >> ${4}
 	done
 
@@ -902,9 +904,10 @@ function e22_sarram() {
 
 	${srat} -rvf ${1} /etc/X11/default-display-manager
 
-	#TODO:jatkossa haetaan jostain muualta? ts kovolangoitettuja juttuja vähemmäksi ($d0 parempi?)
-	#TODO:jotain kautta ne ./o/b/*.s - jutskat mukaan	
-	for f in $(find ~ -type f -name "*pkgs*" | grep -v OLD | grep -v old) ; do 
+	#VAIH:jatkossa haetaan jostain muualta? ts kovolangoitettuja juttuja vähemmäksi ($d0 parempi?)
+	#VAIH:jotain kautta ne ./o/b/*.s - jutskat mukaan	
+
+	for f in $(find ${d0} -type f -name "*pkgs*" -or -name "*.s" | grep -v OLD | grep -v old) ; do 
 		${sah6} ${f} >> ${3}
 	done
 
