@@ -1,8 +1,9 @@
 #DONE?:distron arpominen $3 jos on, /etc/jotain muuten
 #HUOM. -v - ongelmaan saattaa liittyä common_lib oikeudet pikemminkinq debug
 
-echo "VAIH:PITÄISI VARM ISTAA IHAN AIKUISTEN OIKEASTI ETTÄ ACCEPT-TILANTEESEEN EI PERKELE JÄÄDÄ!!!!!"
-sleep 2
+#echo "DONE?:PITÄISI VARM ISTAA IHAN AIKUISTEN OIKEASTI ETTÄ ACCEPT-TILANTEESEEN EI PERKELE JÄÄDÄ!!!!!"
+#sleep 2
+#lienee jo 281126 hgoidettu sillä ehdolla että tlb.bash löytyy, ei-tyhjä ja ajolekpoinen
 
 #... elikkäs jyrkempi meno tlb ja aft kanssa halt exitin sijaan
 #, lisäksi netfilter-persistent starttaamaan inittabin kautta jos mahd
@@ -188,6 +189,8 @@ function ocs() {
 
 	if [ -z "${tmp2}" ] ; then
 		dqb "KAKKA-HÄTÄ ${1} "
+
+		#jospa ei näin kuitenkaan: [ "${CONF_env}" == "VED" ] || 
 		exit 82
 	fi
 
@@ -349,7 +352,9 @@ function psqa() {
 	dqb "c.Q () () () () ${1} ;;;"
 
 	[ -z "${1}" ] && exit 97
+	[ -d ${1} ] && exit 95 #tällainenkun nykyään trvitaan?
 	[ -s ${1} ] || exit 96 #arpoo arpoo
+	[ -r ${1} ] || exit 94 
 	[ ${debug} -gt 0 ] && ls -las ${1}*
 
 	#dpkg -V oli tässä josqs , [ -v ] takana
@@ -383,6 +388,7 @@ function psqa() {
 		dqb "R ${1} "
 	
 		local p=$(pwd)
+		#mitä jos $1 == $(dirname $1) ??
 		cd $(dirname ${1})
 		${sah6} -c ${CONF_hashfile} --ignore-missing
 
@@ -416,7 +422,7 @@ function psqa() {
 
 #pikemminkin siellä $2-hmistossa käsin se sha-kstus?  ehkä ei kuitenkaan?
 function common_pp3() {	
-	dqb "() common_pp3 )))))) ${1} ) ${2} ))))))))))))) "
+	dqb "(;;;) common_pp3 )))))) ${1} ) ${2} ))))))))))))) "
 
 	[ -z "${1}" ] && exit 99
 	[ -d ${1} ] || exit 101
@@ -428,6 +434,9 @@ function common_pp3() {
 
 	local q=$(find ${1} -type f -name "*.deb" | wc -l)
 	local r=$(echo ${1} | cut -d "/" -f 1-5)
+
+	[ -v CONF_hashfile ] || exit 103
+	[ -z "${CONF_hashfile}" ] && exit 104
 
 	if [ ${q} -lt 1 ] ; then
 		${scm} a-wx ${r}/common_lib.sh
@@ -498,8 +507,12 @@ function fromtend() {
 
 	export DEBIAN_FRONTEND=noninteractive
 
-	if [ "${CONF_env}" != "TOOR" ] ; then
+	##ehtoa joutanee viilata vielä, odio:n ei-tyhjyys voisi määrätä jatkossa (TODO)
+	##if [ "${CONF_env}" != "TOOR" ] ; then
+	#if [ "${CONF_env}" == "DEFAULT" ] ; then
+	if [ ! -z "${odio}" ] ; then
 		dqb "${odio} -E ${sd0} --force-confold -i $@"
+		csleep 1
 		${odio} -E ${sd0} --force-confold -i $@
 	else
 		${odio} ${sd0} --force-confold -i $@
@@ -510,6 +523,7 @@ function cefgh() {
 	dqb "HGEFX ${1} ; ${2}"
 	[ -z "${1}" ] && exit 66
 	[ -d ${1} ] || exit 67
+	#pitäisikö ${1}/f.tar olemassaolo trkistaa tässä?
 
 	if [ -z "${gg}" ] ; then
 		local p=$(pwd)
@@ -709,6 +723,9 @@ function check_binaries() {
 	iptr=$(${odio} which iptables-restore)
 	ip6tr=$(${odio} which ip6tables-restore)
 
+	dqb "cb.ipt: ${ipt}"
+	csleep 6
+
 	E22_GS="gcc-12-base,libgcc-s1,libc6" 	
 	E22_GS="${E22_GS},libgmp10,libisl23,libmpfr6,libmpc3,libzstd1,zlib1g"
 	E22_GS="${E22_GS},libstdc++6,libgomp1,cpp-12"
@@ -739,7 +756,8 @@ function check_binaries() {
 	dqb "before 0c.s"
 	local y="/sbin/ifup /sbin/ifdown apt-get apt ip netstat ${sd0} ${sr0} mount umount mkdir mktemp"
 	
-	#130926:tai siis toimiiko kuten coitus? ehkä, jos konfig kunnossa
+#281126:vielä tarpeellinen, varsinaisen remasterointi-repon skriptien takia
+#... jospa siirtäisi aiempiin fktioihin tuon asettelun
 	if [ "${CONF_env}" == "VED" ] ; then
 		ipt="/usr/sbin/iptables"
 		gg="/usr/bin/gpg"
@@ -748,6 +766,10 @@ function check_binaries() {
 		dqb "SCHEISS3"
 	fi
 	
+	dqb "ipt: ${ipt}"
+	dqb "gg: ${gg}"
+	csleep 6
+
 	for x in ${y} ; do ocs ${x} ; done
 	sdi="${odio} ${sd0} -i "
 	E22_GI="libassuan0,libbz2-1.0,libc6,libgcrypt20,libgpg-error0,libreadline8,libsqlite3-0,gpgconf,zlib1g,gpg"
@@ -774,6 +796,8 @@ function check_binaries() {
 	t=""
 	
 	#HUOM. gpg:n opistumis-ongelmalle voisi vähitellen keksiä ratkaisun prkl
+	#HUOM.281126:ehkä kätevämpi laittaa CB0-blokkeihin lisäehto kuin tu o ocs/() viritys
+	#... tai siis pitää tuo VED-ehto käytössä alempana
 	if [ -z "${ipt}" ] || [ -z "${gg}" ] ; then
 		[ -z "${1}" ] && exit 99
 		[ -d ${1} ] || exit 102
@@ -800,7 +824,7 @@ function check_binaries() {
 	dqb "#jäölk ÄYÖYÄ SDDFSDSDGH t. Paska-Ankka"
 	ls ${t}/*.deb | wc -l
 
-	if [ "${CONF_env}" != "VED" ] ; then #20926:ei ihan vielä pois tämä if
+	if [ "${CONF_env}" != "VED" ] ; then #281126:pois jo trq? no ei ihan vielä
 		for x in iptables ip6tables iptables-restore ip6tables-restore gpg ; do ocs ${x} ; done
 	fi
 
@@ -808,7 +832,7 @@ function check_binaries() {
 	[ "${CONF_env}" == "TOOR" ] || CB_LIST1="$(${odio} which halt) $(${odio} which reboot) /usr/bin/which ${sifu} ${sifd}"
 	dqb "second half of c_bin_1"
 	
-	#VAIH:josq0 vähitellen eka tarq pois?
+	#DONE?:josq0 vähitellen eka tarq pois?
 	if [ -v CONF_iface ] ; then
 		if [ ! -z "${CONF_iface}" ] ; then
 			if [ "${CONF_iface}" != "eth0:1" ] ; then
@@ -882,37 +906,37 @@ function sss() {
 	[ -d ${1}/${CONF_DIR2} ] || exit 40
 	[ -z "${2}" ] && exit 41
 	[ -s ${2} ] || exit 42
-	[ -s ${2} ] || exit 43
+	[ -r ${2} ] || exit 43
 
+	#211126:polkuja joutaa viilata vielä
+	g2=${1}/./${CONF_DIR2}
 
-		#211126:polkuja joutaa viilata vielä
-		g2=${1}/./${CONF_DIR2}
+	#HUOM.281126:jos tämän kirjaston järjkestelisi uudelleen niin ei tarvitsisi erillistöä lib.s, "head -n" riittäisi
+	${scm} a+r ${g2}/lib.s	
+	${scm} a+r ${2}
 
-		#HUOM.281126:jos tämän kirjaston järjkestelisi uudelleen niin ei tarvitsisi erillistöä lib.s, "head -n" riittäisi
-		${scm} a+r ${g2}/lib.s	
-		${scm} a+r ${2}
+	for f in $(find ${g2} -type f -name '*.s' -not -name 'lib.s') ; do
+		dqb "MANGLING ${f} BEYOND RECQG"				
+		f2=$(echo ${f} | cut -d '.' -f 2)
+		${scm} a+r ${f}
 
-		for f in $(find ${g2} -type f -name '*.s' -not -name 'lib.s') ; do
-			echo "MANGLING ${f} BEYOND RECQG"				
-			f2=$(echo ${f} | cut -d '.' -f 2)
-			${scm} a+r ${f}
+		#151126:ehkä pystyisi kikkailemaan niinkin ettei tarvitse erillistä kirjastoa /o/b alla
+		fasdfasd ${f2}.bash
+		head -n 1 $0 > ${f2}.bash
 
-			#151126:ehkä pystyisi kikkailemaan niinkin ettei tarvitse erillistä kirjastoa /o/b alla
-			fasdfasd ${f2}.bash
-			head -n 1 $0 > ${f2}.bash
-
-			#JOKO JO???
-			${odio} grep -v '#' ${2} >> ${f2}.bash
-			${odio} grep -v '#' ${g2}/lib.s >> ${f2}.bash 
-			${odio} grep -v '#' ${f} >> ${f2}.bash
-
-			sleep 1
-			${scm} a-rx ${f}
-		done
-
+		#JOKO JO???
+		${odio} grep -v '#' ${2} >> ${f2}.bash
+		${odio} grep -v '#' ${g2}/lib.s >> ${f2}.bash 
+		${odio} grep -v '#' ${f} >> ${f2}.bash
 		csleep 1
-		${scm} a-rx ${g2}/lib.s	
 
+		${scm} a-rx ${f}
+		#reqw?
+		${scm} 0511 ${f2}.bash
+	done
+
+	csleep 1
+	${scm} a-rx ${g2}/lib.s	
 
 	dqb "sss ) ${1} done"
 }
@@ -922,12 +946,14 @@ function TLA() {
 	dqb "TLA.testgris : ${CONF_testgris}"
 	
 	#TODO:env-tarq, voisiko niitä karsia?
-	if [ -z "${ipt}" ] || [ "${ipt}" == "${odio}" ] || [ "${CONF_env}" == "TOOR" ] ; then
+	if [ -z "${ipt}" ] || [ "${ipt}" == "${odio}" ] || [ "${CONF_env}" == "VED" ] ; then #oli ennen [ "${CONF_env}" == "TOOR" ]
 		echo "5H0ULD-1N\$TALL-1PTABL35!!!"
 	else
 		[ -v CONF_DIR2 ] || exit 89	
 
-		if [ "${CONF_env}" == "DEFAULT" ] && [ -d ${CONF_DIR2} ] ; then #koitapa päättää miten pitäisi mennä 
+		#koitapa päättää miten pitäisi mennä 
+		#if [ "${CONF_env}" == "DEFAULT" ] && 
+		if [ -d ${CONF_DIR2} ] ; then			
 			dqb "JST B3F0R: ${odio} ${CONF_DIR2} / tlb.bash "
 			csleep 5
 
@@ -1262,7 +1288,6 @@ function part1_5() {
 	dqb "p1.5 done"
 }
 
-#HUOM.170326:JOS VAI N MITENKÄÄN MAHDOLLISTA NIIN EI TABLESIN KANSSA SAISI JÄÄDÄ ACCEPT-TILANTEESEEN
 function part1() {
 	dqb "()()() PART1 ${1} , ${2} ()()()()() "
 	[ -z "${1}" ] && exit 66

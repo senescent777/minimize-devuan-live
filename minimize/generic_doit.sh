@@ -142,7 +142,7 @@ function part0() {
 }
 
 #150326:miten /proc/cmdline:n lokaaliasetukset vs /e/d/l ja tämän ao. kikkareen jutut
-
+#HUOM.to state the obvious:roottina tätä skriptiä ajettaessa salakalan vaihto menee vähän pielöeen
 function el_loco() {
 	dqb "el_loco ))${1} ; ${2}((((("
 	csleep 1
@@ -217,10 +217,14 @@ fi
 
 function pre_enforce() {
 	dqb "pre em_force ) ${1} ; ${2} ( "
-
+	[ -v mkt ] || exit 99
 	[ -z "${1}" ] && exit 98
 	[ -d ${1} ] || exit 97
-	[ -v mkt ] || exit 99
+
+	#VAIH:muiden param tarq?
+	[ -z "${2}" ] && exit 96
+	[ -s ${2} ] || exit 95
+	[ -r ${2} ] || exit 95
 
 	dqb "pars_ok"
 	csleep 1
@@ -258,19 +262,21 @@ function pre_enforce() {
 	#HUOM:$1/o/b alainen sisältö yulisi tietenkin kistaa ennen kopsailua, check_bin hoitaa jälkikäteen?
 	[ -v CONF_DIR2 ] || exit 79
 
-	#if [ "${CONF_env}" == "DEFAULT" ] ; then
+	#onko nyt hyvin tuon hmiston kanssa?
 		if [ ! -d ${CONF_DIR2} ] ; then
 			${smd} ${CONF_DIR2}
 			[ $? -eq 0 ] || ${odio} ${smd} ${CONF_DIR2}
 		fi
 
-		sss ${1} ${g_cfile} #TODO:jälk glob pois + seur if-blokin sisälle
-	#fi
+		
 
 	e_final
 
 	# "semmoinen juttu" 
 	if [ "${CONF_env}" == "DEFAULT" ] && [ -d ${CONF_DIR2} ] ; then
+		#281126:tripla-s oli aiemmin ennen e_final() - kutsua
+		sss ${1} ${2} #VAIH:jälk glob pois 
+
 		for f in $(${odio} find ${CONF_DIR2} -type f -name "*.bash" ) ; do
 			mangle_s ${f} ${q} ${g}
 		done
@@ -322,20 +328,24 @@ function pre_enforce() {
 	csleep 1
 }
 
-#tarviiko dev-env kanssa ajaa pre_e ? silloinkin tarttsi sudoersia sorkkia mutta o/b jutut ei pakko lisätä
+#tarviiko dev-env kanssa ajaa pre_e ? no ehkä sen CB_LIST:in takia, JOS meinaa omegan josqs ajaa
+#... toisaalta taas g_doit sudotus-jutut hoidetaan toisessa skriptissä
+
+#TODO?:CONF_enforce_prefix käytttöön? findin kautta siis?
 if [ -s /etc/sudoers.d/meshuqqah ] || [ "${CONF_env}" == "TOOR" ] || [ ${CONF_enforce} -eq 0 ] ; then
 	dqb "BYPASSING pre_enforce()"
 else 
 	pre_enforce ${d0} ${g_cfile}
 fi
 
-if [ "${CONF_env}" != "DEFAULT" ] ; then
-	dqb "BYPASSING enforce_access()"
-else 
+#281126:parempi ottaa pois kommenteista koska purettavat paketit voivat paskoa oikeyudet ja omistajat
+#i#f [ "${CONF_env}" != "DEFAULT" ] ; then
+#	dqb "BYPASSING enforce_access()"
+#else 
 	enforce_access $(whoami) ${d0}
-fi
+#fi
 
-#190926:miksi ytarvfitsikaan 2 påaram? kts part1_5
+#190926:miksi tarvfitsikaan 2 åaram? kts part1_5
 part1 ${distro} ${d}
 [ ${mode} -eq 0 ] && exit
 
@@ -376,6 +386,7 @@ if [ ${mode} -eq 1 ] || [ ${CONF_changepw} -eq 1 ] ; then
 		#HUOM. tässä ei tte exit jos myöhemmin joka tap
 	fi
 
+	#ennen vai jälkeen adieu?
 	if [ "${CONF_env}" == "VED" ] ; then
 		#... aka "hands off"
 		${sco} 0:0 ${d0}/*.conf
@@ -410,7 +421,6 @@ dqb "AFTER THE HORROR"
 
 if [ "${CONF_env}" == "DEFAULT" ] ; then
 	${scm} 0555 ${d0}/common_lib.sh
-
 	${d0}/import2.sh r ${d0} -v
 	echo $?
 fi

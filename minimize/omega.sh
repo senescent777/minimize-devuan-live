@@ -1,6 +1,6 @@
 #!/bin/bash
-echo "#VAIH:näihin mjien asetteluihin alussa konf-riippuvuisia muutoksia eli CONF_env määräisi jostain"
-sleep 5
+#echo "#DONE?:näihin mjien asetteluihin alussa konf-riippuvuisia muutoksia eli CONF_env määräisi jostain"
+#sleep 5
 
 d00=$(pwd)
 d02=$(cat /etc/devuan_version)
@@ -60,7 +60,7 @@ if [ ${mode} -eq 5 ] ; then
 
 	#uutena 280926
 	scm="${odio} chmod"
-	#TODO?:lisää common_lib prujaamista kohta, jotta sqrootin kautta järkevästi?
+	#DONE?:lisää common_lib prujaamista kohta, jotta sqrootin kautta järkevästi?
 	csleep 5 
 
 	${scm} a-wx /etc/init.d/blu*

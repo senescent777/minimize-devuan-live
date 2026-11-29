@@ -35,8 +35,8 @@ function parse_opts_1() {
 	fi
 }
 
-#161126:sen yhden tar:in purq squash juureen kusee juttuja? vai jokin muu? nekros2 vs jotain?
-csleep 5
+#291126:tar purq nykyään ok?
+#csleep 5
 
 function parse_opts_2() {
 	dqb "fish.rot.parseopts_2 )) ${1} ; ${2} (("
@@ -139,7 +139,7 @@ else
 
 	#function destroy() {} #tarvitaanko?
 	echo "JST BFR PRS1NG"
-	sleep 10
+	sleep 5
 
 	for opt in $@ ; do
 		parse_opts_1 ${opt}
@@ -166,9 +166,6 @@ check_binaries ${d}
 check_binaries2
 #[ $? -eq 0 ] || exit
 [ -v CONF_env ] || exit 96 #riittäisikö 1 trq tämän kanssa?
-
-#gpg, sq-root ja e.tar, lienee jo kunnossa?
-#161026:$0 0 aiheutti find-nalkutusta, toistuuko? pebkac?
 
 if [ "${CONF_env}" == "TOOR" ] ; then
 function erp() {
@@ -239,6 +236,12 @@ fi
 
 [ -z "${srcfile}" ] && exit 44
 [ -z "${distro}" ] && exit 46
+
+if [ "${mode}" == "b" ] ; then #k:n lopuksi tämä case?
+	echo "SHOULD mkdir  \$OTHER_DIR IF DOES NOT EXIST"
+	echo "SHOULD mv/cp ${d} \$OTHER_DIR"
+	echo "SHOULD cp *.conf \$OTHER_DIR"
+fi
 
 if [ -s ${srcfile} ] || [ -d ${srcfile} ] ; then
 	if [ -d ${srcfile} ] ; then
@@ -342,7 +345,6 @@ function common_part() {
 	${srat} ${TARGET_TPX} -C ${3} -xf ${1}
 
 	#To state te obvious:"sudo tar" is dangerous
-
 	[ $? -eq 0 ] || exit 36	#jospa viallisen arkiston deletoisi?
 	echo "${srat} DONE"
 }
@@ -360,17 +362,14 @@ function cptp2() {
 	#tr-kikkailu tässä ei niitä parhaimpia ideoita 
 	#... kovolangoituksesta puhumattakaan
 
-
-
 	local t
 	t=$(echo ${1} | cut -d "/" -f 1-5 | tr -d -c 0-9a-zA-Z/.)
 
-	echo "JUST BEFORE COMMON_LIB"
-	sleep 10
-
+	dqb "JUST BEFORE COMMON_LIB"
+	csleep 5
 	local u=0
 
-	if [ -f ${t}/common_lib.sh ] ; then
+	if [ -f ${t}/common_lib.sh ] ; then #TODO:Const
 		if [ -s ${t}/common_lib.sh ] ; then
 			if [ -x ${t}/common_lib.sh ] ; then
 				u=1
@@ -379,13 +378,8 @@ function cptp2() {
 	fi
 
 	if [ ${u} -gt 0 ] ; then
-#		#onkohan tuossa kistuksessa pointtia?
-#		.sig ] && [ ! -z "${gg}" ] ; then
-#			${gg} --verify ${t}/common_lib.sh.sig 
-#			[ $? -eq 0 ] || echo "SHOULD HALT AND CATCH FIRE NOW"
-#		fi
-#
-#		
+		dqb "SHOULD DO SHA-GPG.-CHECKS OF common_lib AROUND H3R3"
+		csleep 5
 		enforce_access $(whoami) ${t}
 #		
 #			dqb "TRO: running mutilatetc.bash maY be necessary now to fix some things"
@@ -394,20 +388,20 @@ function cptp2() {
 #			sleep 67
 #		fi
 	else
-		echo "SHOULD GO PROMPT CRITICAL RIGHT NOW"
-		sleep 6
+		dqb "SHOULD GO PROMPT CRITICAL RIGHT NOW"
+		csleep 3
 
 		#uutena 221126 (else-haaraan jatkossa)
-		echo "sco: ${sco}"
-		echo "scm: ${scm}"
-		sleep 6
+		dqb "sco: ${sco}"
+		dqb "scm: ${scm}"
+		csleep 3
 	
 		#e_h() tulisi tehdä tämä
 		${sco} 0:0 /home
 		${scm} 0755 /home
 		csleep 1
 	
-		#VAIH:e_final() hoitamaan?
+		#DONE?:e_final() hoitamaan?
 		${sco} -R 0:0 /opt
 		${scm} -R a-w /opt
 		csleep 1
@@ -426,7 +420,7 @@ function cptp2() {
 		${sco} 0:0 ..	
 		cd ${p}
 	
-		sleep 66
+		csleep 6
 	fi
 
 	if [ -d ${t} ] ; then
@@ -449,7 +443,7 @@ csleep 5
 case "${mode}" in
 	1)
 		#171126:minimaalisesti modatulla kiekolla slim deaktivoitui ennenaikaisesti, voisi tehdä jotain (TODO?)
-		#"seatd/seat.c:86 could not open terminal to clean vt 0" saattaa liittyä
+		#"seatd/seat.c:86 could not open terminal to clean vt 0" saattaa liittyä (toiv ei tpoistu)
 
 		[ "${CONF_env}" == "VED" ] && exit 47 #varm. vältt.- est (josko voisi vähitellen...)
 		common_part ${srcfile} ${d} /
@@ -459,23 +453,21 @@ case "${mode}" in
 		#bissiin uskaltaa dev-env kanssa tämän jo ajaa?
 		e="/"
 		[ ${mode} -eq 0 ] || e=${d}
-
-		#DONE?:mitä jos ei löydy .tar ? common_part() tulisi keskeyttää
 		f=$(tar -tf ${srcfile} | grep .tar | head -n 1)
 
 		f=$(dirname ${f})
 		[ $? -eq 0 ] || exit $?
-		echo "bfore sqr.comm_p: $?"
+		dqb "bfore sqr.comm_p: $?"
 
 		common_part ${srcfile} ${d} ${e}
-		echo "sq.FART3: $?"
+		dqb "sq.FART3: $?"
 
 		if [ $? -eq 0 ] ; then
 			doIt=1
 			ocs gpg	
 		fi
 
-		#mikä idea tässä?
+		#mikä idea tässä? turha kikkailu?
 		if [ $? -eq 0 ] && [ ${doIt} -eq 1 ] ; then
 			doIt=1 
 			part3 ${f}
@@ -490,9 +482,6 @@ case "${mode}" in
 		fi
 	;;
 	3)
-		#VAIH:puoliksi onnistuneen "$0 0" masentelun jatkaminen (common_part edeltävät k se ilmeisin este)
-		#tai jospa erillinen case moista varteb
-
 		e=${d}
 		common_part ${srcfile} ${d} ${e}
 		ocs gpg
@@ -504,13 +493,8 @@ case "${mode}" in
 		part3 ${d}
 		other_horrors
 	;;
-	b) #k:n lopuksi tämä case?
-		echo "SHOULD mkdir  \$OTHER_DIR IF DOES NOT EXIST"
-		echo "SHOULD mv/cp ${d} \$OTHER_DIR"
-		echo "SHOULD cp *.conf \$OTHER_DIR"
-	;;
 	k)
-		#TODO:sqrootissa, jos ei ajaisikaanm tätä tai ykköstä/kolmosta oletussijainnista käsin, mityä slloin tapahtuu?
+		#VAIH:sqrootissa, jos ei ajaisikaanm tätä tai ykköstä/kolmosta oletussijainnista käsin, mityä slloin tapahtuu? (ehkä toimii)
 		#HUOM. TÄMÄ MUISTETTAVA AJAA JOS HALUAA ALLEKIRJOITUKSET KISTAA
 		[ "${CONF_env}" == "TOOR" ] && erp ${d0}
 
@@ -533,7 +517,7 @@ case "${mode}" in
 				#done
 
 				#151126:mitä jos ei löydy gpg-kaloja lähde-hmiston alta?
-				#221126:olisi myös hyväksi tarkistaa etteivät tdstot nolla-pituisia
+				#221126:olisi myös hyväksi tarkistaa etteivät tdstot nolla-pituisia (find)
 
 				dqb "${gg} --import ${srcfile}/*.gpg soon"
 				${gg} --import ${srcfile}/*.gpg
