@@ -442,7 +442,7 @@ function e22_pre_e() {
 }
 
 function e22_ext() {
-	dqb "e22_ext()"
+	dqb ")))e22_ext ) ${1} ;;; ${2} ;;; ${3} ;;; ${5} ("
 
 	[ -z "${1}" ] && exit 1
 	[ -d ${1} ] && exit 59
@@ -469,20 +469,34 @@ function e22_ext() {
 	st=$(echo ${3} | tr -d -c 0-9)
 
 	[ ${debug} -eq 1 ] && pwd
+	dqb "st: ${st}"
 	cd ${q}
+	pwd
+	csleep 5
 
 	${tig} clone https://${CONF_BASEURL}/more_scripts.git
 	[ $? -eq 0 ] || exit 66
 
 	cd more_scripts/misc
 	echo $?
+	#exit
 
-	#findin kautta jatkossa (kts home_pre()) (TODO:josq0 vähitellen?)
-	${svm} ~/Desktop/merd2.sh ~/Desktop/merd2.sh.ÅLD
-	${spc} merd2.sh ~/Desktop
+	#findin kautta jatkossa (kts home_pre()) (VAIH:josq0 vähitellen?)
+	#${svm} ~/Desktop/merd2.sh ~/Desktop/merd2.sh.ÅLD
+	#${spc} merd2.sh ~/Desktop
+	#... miski muuten pitää merd2 koskea tässä ja toisessa fktiossa?
+
+	for t in $(${fnid} ~ -type f -name merd2.sh | head -n 1) ; do
+		${svm} ${t} ${t}.ÅLD
+	done
+
+	for t in $(${fnid} . -type f -name merd2.sh | head -n 1) ; do
+		${spc} ${t} ~/Desktop
+	done
+
 	csleep 2
-
 	${spc} /etc/dhcp/dhclient.conf ./etc/dhcp/dhclient.conf.${st}
+	#exit
 
 	if [ ! -s ./etc/dhcp/dhclient.conf.1 ] ; then
 		${spc} ./etc/dhcp/dhclient.conf.new ./etc/dhcp/dhclient.conf.1	
@@ -512,6 +526,7 @@ function e22_ext() {
 		fi
 	fi
 
+	exit
 	${svm} ./etc/apt/sources.list ./etc/apt/sources.list.tmp
 	${svm} ./etc/network/interfaces ./etc/network/interfaces.tmp
 	${spc} /etc/network/interfaces ./etc/network/interfaces.${r}
@@ -537,6 +552,8 @@ function e22_ext() {
 	done
 
 	cd ${p}
+	dqb "e22_ext() DONE"
+	csleep 1
 }
 
 function cg_udp6() { 
