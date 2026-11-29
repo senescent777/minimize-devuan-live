@@ -161,7 +161,7 @@ p3r1m3tr
 #... ehkä viitsisi includoida o/b alaisissa skripteissä jnkn kirjaston sikäli mikäli sisältö tyarkistetaan ensin
 #gp,gh-kikkailuja myös?
 
-unction gf() {
+function gf() {
 
 	[ -z "${1}" ] && exit 103
 	local c2

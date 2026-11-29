@@ -1,4 +1,4 @@
-
+#"Se Suuri Mölinä" jos resolv.conf puuttuu
 if [ ! -f /etc/resolv.conf ] ; then
 	echo "ULIULIULI 666"
 	sleep 99
@@ -7,6 +7,7 @@ else
 	sleep 9
 fi
 
+#tarkoituksella näin
 [ -z "${1}" ] && exit
 
 p=$(echo ${1} | tr -d -c 0-9)
@@ -23,6 +24,7 @@ csleep 1
 dqb "just bfore iptr"
 csleep 1
 
+#"-r" - tark ei vissiin tarpeellinen, to state the obv
 
 ${iptr} /etc/iptables/rules.v4.${p}
 tlah $?
@@ -39,3 +41,4 @@ ${ipt} -D INPUT 8
 ${ipt} -D INPUT 7
 ${ipt} -D OUTPUT 9
 ${ipt} -D OUTPUT 8
+#exit 99
