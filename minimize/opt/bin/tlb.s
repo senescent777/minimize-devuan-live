@@ -1,6 +1,6 @@
 #"Se Suuri Mölinä" jos resolv.conf puuttuu
 if [ ! -f /etc/resolv.conf ] ; then
-	echo "ULIULIULI 666: HSOULD-RUN-MUTILATETC.BASH W/ PARAMS"
+	echo "ULIULIULI 666: HSOULD MUTILATETC.BASH W/ PARAMS"
 	exit 99
 else
 	cat /etc/resolv.conf

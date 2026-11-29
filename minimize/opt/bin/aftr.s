@@ -1,4 +1,5 @@
-#TODO:entäse dot?
+echo "TODO:entäse dot? kokeilisiko jo miten mykyään?"
+sleep 5
 
 #miten ne  u- ja v- ketjujen oletusarvot, tarvitseeko tehdä jotain?
 ${ipt} -A INPUT -p udp -m udp --sport 53 -j b 
@@ -58,7 +59,7 @@ function clouds_case1_1() {
 }
 
 if [ -s /etc/resolv.conf ] ; then
-	#nykyään näin	
+	#nykyään näin (tr olisi kai keksitty, jos haluaa katsia sutrhia)	
 	for s in $(cat /etc/resolv.conf | grep names | grep -v 127. | awk '{print $2}') ; do 
 		dda_snd ${s}
 	done

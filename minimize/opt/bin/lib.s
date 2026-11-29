@@ -1,6 +1,5 @@
-echo "VAIH:PITÄISI VARMISTAA IHAN AIKUISTEN OIKEASTI ETTÄ ACCEPT-TILANTEESEEN EI PERKELE JÄÄDÄ!!!!!"
-sleep 10
-#281126:josko jo vähitellen, sillä ehdolla että tlb.bash saatavilla sekä ajokelpoinen
+
+#281126:josko jo vähitellen(yoimisi), sillä ehdolla että tlb.bash saatavilla sekä ajokelpoinen
 
 if [ -v CONF_env ] && [ "${CONF_env}" == "TOOR" ] ; then
         odio=""
@@ -20,8 +19,8 @@ dqb "odio: ${odio}"
 
 function tlah() {
 	if [ ${1} -gt 0 ] ; then
-		echo "SHOULD / sb1n / h4lt npow"
-		sleep 20
+		dqb "SHOULD / sb1n / h4lt npow"
+		sleep 10
 		[ ${debug} -eq 1 ] || /sbin/halt
 	fi
 }
@@ -33,33 +32,67 @@ function ocs() {
 
 	if [ y"${tmp2}" == "y" ] ; then
 		dqb "KAKKA-HÄTÄ ${1} "
-		echo "SHOULD H n C F NOW!!!"
-		sleep 20
+		dqb "SHOULD H n C F NOW!!!"
+		sleep 10
 		exit 82
 	fi
 
 	if [ ! -x ${tmp2} ] ; then
-		echo "SHOULD HCF() NOW"
-		sleep 20
+		dqb "SHOULD HCF() NOW"
+		sleep 10
 		exit 77
 	fi
 }
 
-
 #TODO?:jokin loivennus jos /sbin/ifconfig listaa vain lo-ifacen? tai "ip link show | grep up | ec -l" jotenkin
 #TODO?:/etc/rcS.d alaiset linkit, saisiko niitä starttaamaan sen tables-persistentin 
 
-for x in iptables ip6tables iptables-restore ip6tables-restore gpg chmod chown mv rm ln ; do
-	ocs ${x}
-	tlah $?
-done
+function check_bin_0() {
+	for x in iptables ip6tables iptables-restore ip6tables-restore gpg chmod chown mv rm ln ; do
+		ocs ${x}
+		tlah $?
+	done
 
-ipt=$(${odio} which iptables)
-ip6t=$(${odio} which ip6tables)
-iptr=$(${odio} which iptables-restore)
-ip6tr=$(${odio} which ip6tables-restore)
+	ipt=$(${odio} which iptables)
+	ip6t=$(${odio} which ip6tables)
+	iptr=$(${odio} which iptables-restore)
+	ip6tr=$(${odio} which ip6tables-restore)
 
+	case "${CONF_algo}" in
+		sha256)
+			sah6=$(${odio} which sha256sum)
+		;;
+		sha512)
+			sah6=$(${odio} which sha512sum)
+		;;
+	esac
+	
+	ocs ${sah6}
+	
+	#olisi se ocs() ni tässä ei pakko tarkistaa 
+	sco=$(${odio} which chown)
+	
+	scm=$(${odio} which chmod)
+	
+	sco="${odio} ${sco} "
+	scm="${odio} ${scm} "	
+	
+	slinky=$(${odio} which ln)
+	slinky="${odio} ${slinky} -s "
+	svm=$(${odio} which mv)
+	svm="${odio} ${svm} "
+	smr=$(${odio} which rm)	
+	smr="${odio} ${smr} "
+	
+	fnid=$(${odio} which find)
+	fnid="${odio} ${fnid}"
+	whack=$(${odio} which pkill)
+	whack="${odio} ${whack} --signal 9 "
+}
+
+check_bin_0
 csleep 1
+
 dqb "0 cc of \??? intravenompously stat"
 c=$(${ipt} -L | grep policy | grep ACCEPT | wc -l)
 c2=$(${ip6t} -L | grep policy | grep ACCEPT | wc -l)
@@ -112,25 +145,6 @@ tlah ${c}
 dqb "accept that"
 csleep 1
 
-case "${CONF_algo}" in
-	sha256)
-		sah6=$(${odio} which sha256sum)
-	;;
-	sha512)
-		sah6=$(${odio} which sha512sum)
-	;;
-esac
-
-ocs ${sah6}
-
-#olisi se ocs() ni tässä ei pakko tarkistaa 
-sco=$(${odio} which chown)
-
-scm=$(${odio} which chmod)
-
-sco="${odio} ${sco} "
-scm="${odio} ${scm} "	
-
 function p3r1m3tr() {
 	${scm} 0400 /etc/iptables/*
 	${scm} 0550 /etc/iptables
@@ -140,19 +154,55 @@ function p3r1m3tr() {
 }
 
 p3r1m3tr
-slinky=$(${odio} which ln)
-slinky="${odio} ${slinky} -s "
-svm=$(${odio} which mv)
-svm="${odio} ${svm} "
-smr=$(${odio} which rm)	
-smr="${odio} ${smr} "
 
 #TODO:jotain sha-gpg-tarq näille main?
 #... ehkä viitsisi includoida o/b alaisissa skripteissä jnkn kirjaston sikäli mikäli sisältö tyarkistetaan ensin
 #gp,gh-kikkailuja myös?
-#check_bin:_0() olisi hyvä vilkaista
 
-fnid=$(${odio} which find)
-fnid="${odio} ${fnid}"
-whack=$(${odio} which pkill)
-whack="${odio} ${whack} --signal 9 "
+function gf() {
+
+	[ -z "${1}" ] && exit 103
+	local c2
+
+	if [ -z "${2}" ] ; then
+		c2=$(${fnid} ${1} -type d -not -user 0 | wc -l)
+	else
+		dqb "fnid ${1} -name ${2} -type d -not \$smthing"
+		c2=$(${fnid} ${1} -name "${2}*" -type d -not -user 0 | wc -l)
+	fi
+
+	[ ${c2} -gt 0 ] && exit 104
+
+	if [ -z "${2}" ] ; then
+		c2=$(${fnid} ${1} -type d -not -group 0 | wc -l)
+	else
+		c2=$(${fnid} ${1} -name "${2}*" -type d -not -group 0 | wc -l)
+	fi
+
+	[ ${c2} -gt 0 ] && exit 105
+}
+
+
+function gh() {
+
+	[ -z "${1}" ] && exit 108
+	local c2
+	dqb "hg.raps.0kj"
+
+	if [ -z "${2}" ] ; then
+		c2=$(${fnid} ${1} -type f  -not -user 0 | wc -l)
+	else
+		dqb "${fnid} ${1} -type f -name "
+		c2=$(${fnid} ${1} -type f -name "${2}*" -not -user 0 | wc -l)
+	fi
+
+	[ ${c2} -gt 0 ] && exit 106
+
+	if [ -z "${2}" ] ; then
+		c2=$(${fnid} ${1} -type f -not -group 0 | wc -l)
+	else
+		c2=$(${fnid} ${1} -type f -name "${2}*" -not -group 0 | wc -l)
+	fi
+
+	[ ${c2} -gt 0 ] && exit 107
+}
