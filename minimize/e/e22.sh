@@ -474,28 +474,28 @@ function e22_ext() {
 	r=$(echo ${2} | cut -d '/' -f 1 | tr -d -c a-zA-Z)
 	st=$(echo ${3} | tr -d -c 0-9)
 
-	[ ${debug} -eq 1 ] && pwd
-	dqb "st: ${st}"
+#	[ ${debug} -eq 1 ] && pwd
+#	dqb "st: ${st}"
 	cd ${q}
-	pwd
-	csleep 5
+#	pwd
+#	csleep 5
 
 	${tig} clone https://${CONF_BASEURL}/more_scripts.git
 	[ $? -eq 0 ] || exit 66
 
 	cd more_scripts/misc
-	echo $?
+	#echo $?
 	#exit
 
 	#findin kautta jatkossa (kts home_pre()) (VAIH:josq0 vähitellen?)
 	#${svm} ~/Desktop/merd2.sh ~/Desktop/merd2.sh.ÅLD
 	#${spc} merd2.sh ~/Desktop
 	#... miski muuten pitää merd2 koskea tässä ja toisessa fktiossa?
-	
-	ls -las .
-	dqb "JUST BFOR ${fnid} "
-	csleep 6
-	#fasdfasd ./etc
+	#
+	#ls -las .
+	#dqb "JUST BFOR ${fnid} "
+	#csleep 6
+	##fasdfasd ./etc
 
 	for t in $(${fnid} ~ -type f -name merd2.sh | head -n 1) ; do
 		${svm} ${t} ${t}.ÅLD
@@ -505,7 +505,7 @@ function e22_ext() {
 		${spc} ${t} ~/Desktop
 	done
 
-	csleep 2
+	#csleep 2
 	${spc} /etc/dhcp/dhclient.conf ./etc/dhcp/dhclient.conf.${st}
 	#exit
 
@@ -520,18 +520,19 @@ function e22_ext() {
 	fi
 
 #	#HUOM:"tar -c | tar -x" ILMAN -f saattaisi olla jyvä ieda sbin suhteen
-#NÄMÄ PASKEET PAREMMALLA AJALLA
-#	if [ -s /sbin/dhclient-script ] ; then
-#		#dhclient-kohtaan josqs muutoksia vai ei?
-#		[ -d ./sbin ] || ${smd}  ./sbin 
-#		${spc} /sbin/dhclient-script ./sbin/dhclient-script.${st}
-#	fi
-#
-#	if [ ! -s ./sbin/dhclient-script.1 ] && [ -d ./sbin ] ; then
-#		${spc} ./sbin/dhclient-script.new ./sbin/dhclient-script.1
-#		ls -las ./sbin
-#	fi
-	
+#toimii nykyään vai ei?
+
+	if [ -s /sbin/dhclient-script ] ; then
+		#dhclient-kohtaan josqs muutoksia vai ei?
+		[ -d ./sbin ] || ${smd}  ./sbin 
+		${spc} /sbin/dhclient-script ./sbin/dhclient-script.${st}
+	fi
+
+	if [ ! -s ./sbin/dhclient-script.1 ] && [ -d ./sbin ] ; then
+		${spc} ./sbin/dhclient-script.new ./sbin/dhclient-script.1
+		ls -las ./sbin
+	fi
+
 	local c=0	
 
 	if [ -f /etc/apt/sources.list ] ; then
@@ -547,48 +548,48 @@ function e22_ext() {
 	${svm} ./etc/network/interfaces ./etc/network/interfaces.tmp
 	${spc} /etc/network/interfaces ./etc/network/interfaces.${r}
 
-	dqb "BFR REQW"
-	csleep 1
-
-	#reqwreqw  ./etc
+#	dqb "BFR REQW"
+#	csleep 1
+#
+#	#reqwreqw  ./etc
 	${sco} -R root:root ./etc
 	#findin kanssa parempi? entä reqwreqw? eivielä inakaan
 	${scm} -R a-w ./etc
-
-	dqb "aftr reqw"
-	csleep 1
+#
+#	dqb "aftr reqw"
+#	csleep 1
 
 	fasdfasd ${1}
 	ls -las ${1}
 	csleep 5
 
-#	dqb "JUST BEFOPRE \\SINB()"
-#	csleep 5
-#
-#	#tähänkö kaatui fktion suoritus? ehlöei
-#	if [ -d ./sbin ] ; then
-#		${sco} -R root:root ./sbin 
-#		${scm} -R a-w ./sbin
-#		${sr0} -rvf ${1} ./sbin
-#	fi
-#
-#	ls -las ${1}
-#	csleep 10
-
-	dqb "SOON: ${sr0} -rvf ${1} ./etc"
+	dqb "JUST BEFOPRE \\SINB()"
 	csleep 5
 
+	#tähänkö kaatui fktion suoritus? ehlöei
+	if [ -d ./sbin ] ; then
+		${sco} -R root:root ./sbin 
+		${scm} -R a-w ./sbin
+		${sr0} -rvf ${1} ./sbin
+	fi
+
+#	ls -las ${1}
+#	csleep 10
+#
+#	dqb "SOON: ${sr0} -rvf ${1} ./etc"
+#	csleep 5
+#
 	${sr0} -rvf ${1} ./etc
-	echo $?
-	csleep 10
-	local f
+#	echo $?
+#	csleep 10
+#	local f
 
 	c=$(${sr0} -tf ${1} | grep resolv.conf.${st} | wc -l)
 	[ ${c} -gt 0 ] || exit 97
-	echo $?
-	
-	#VAIH:voisiko nämä kikkailut jo poistaa? "-not - name" siis
-	#VAIH:fnid() ?
+#	echo $?
+#	
+#	#VAIH:voisiko nämä kikkailut jo poistaa? "-not - name" siis
+#	#VAIH:fnid() ?
 
 	for f in $(${fnid} ./etc -type f ) ; do #-not -name "interfaces.*" -and -not -name "resolv.*"
 		${sah6} ${f} >> ${4}
@@ -619,9 +620,6 @@ function cg_udp6() {
 	common_lib_tool ${1} reject_pkgs
 	dqb "D0NE"
 	csleep 1
-
-	#ten1 pois?
-	#ten1 ${CONF_iface} ${1}
 
 	dqb " GENERIC REPLACEMENT FOR daud.lib.UPDP-6  DONE FOR NOW"
 	csleep 4
@@ -831,6 +829,7 @@ function e22_rpg() {
 #	exit
 }
 
+#HUOM. muistettava sitten muuttaaoleellinen komento jos skriptin päätteitä muuttelee
 function e22_cde() {
 	dqb "e22_cde()"
 	
@@ -928,7 +927,7 @@ function e22_z3() {
 
 	${scm} go-w ${t}/*
 	${sco} -R 0:0 ${1}
-	${scm} -R a+r  ${t}/*
+	${scm} -R a+r ${t}/*
 
 	${sr0} -rvf ${2} ${1}*
 	${scm} go-r ${t}/*
@@ -973,16 +972,16 @@ function e22_sarram() {
 	csleep 1
 
 	for f in $(${odio} find /etc -type f -name "${2}*" -and -not -name "*.202*" ) ; do
-		${scm} a+r ${f} #291126:TÄLLÄAISEN TUAHAN KJA HAIATALLISEN KIKKAILUN VOISI VÄLTTÄÄ KUNMHAN VAIN SRAT TOIMISI!!!
+		${scm} a+r ${f} #291126:TÄLLÄAISEN TURHAN JA HAIATALLISEN KIKKAILUN VOISI VÄLTTÄÄ KUNMHAN VAIN SRAT TOIMISI!!!
 		${sr0} -rvf ${1} ${f}
 		csleep 1
+
 		${scm} go-r ${f}
 	done
 
 	${sr0} -rvf ${1} /etc/X11/default-display-manager
-
 	#VAIH:jatkossa haetaan jostain muualta? ts kovolangoitettuja juttuja vähemmäksi ($d0 parempi?)
-	#VAIH:jotain kautta ne ./o/b/*.s - jutskat mukaan	
+	#DONE?:jotain kautta ne ./o/b/*.s - jutskat mukaan	
 
 	for f in $(find ${d0} -type f -name "*pkgs*" -or -name "*.s" | grep -v OLD | grep -v old) ; do 
 		${sah6} ${f} >> ${3}

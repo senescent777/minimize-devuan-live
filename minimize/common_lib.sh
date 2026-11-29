@@ -1377,9 +1377,6 @@ function part2() {
 		
 		#010826:senrosit laukaisivat purkkavirityksen?	
 		#${sharpy} lm-sensors 
-
-		#dqb "JUST BEFORE ten1 ${3}"	#280926:kokeeksi kommentoitu pois tästä, hyvä niin?
-		#ten1 ${3}
 	fi
 
 	dqb "PART2.5.2 )))))( $1 , $2"
