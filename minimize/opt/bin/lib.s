@@ -92,7 +92,9 @@ whack=$(${odio} which pkill)
 whack="${odio} ${whack} --signal 9 "
 }
 
+check_bin_0
 csleep 1
+
 dqb "0 cc of \??? intravenompously stat"
 c=$(${ipt} -L | grep policy | grep ACCEPT | wc -l)
 c2=$(${ip6t} -L | grep policy | grep ACCEPT | wc -l)
