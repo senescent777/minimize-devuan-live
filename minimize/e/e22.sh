@@ -240,7 +240,7 @@ function e22_config1() {
 #120426:vissiin menee kohteeseen fedi ja profs (mutta meneekö 1. mainittu myös juureen?)
 
 function e22_settings() {
-	dqb "e22_settings()"
+	dqb "e22_settings)( ${1} ;;; ${2} ()("
 
 	[ -z "${1}" ] && exit 11
 	[ -d ${1} ] || exit 22
@@ -254,6 +254,10 @@ function e22_settings() {
 
 	.  ${1}/${3}
 	[ -f ${1}/${2} ] && mv ${1}/${2} ${1}/${2}.ÅLD
+
+	fasdfasd ./rnd
+	dd if=/dev/random bs=6 count=1 > ./rnd
+	${srat} -cvf ${1}/${2} ./rnd
 
 	exp_prof ${1}/${2} default-esr
 	[ -s ${1}/${2} ] || exit 32
