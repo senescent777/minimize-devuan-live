@@ -75,8 +75,12 @@ function fallback() { #tarpeellinen? no lis lib.-sh hukataan ni eghkä, muistutt
 	exit 59
 }
 
-if [ -x ${d0}/common_lib.sh ] ; then
-	. ${d0}/common_lib.sh
+CONF_lib=common_lib.sh
+[ -v CONF_lib ] || exit 38
+[ -z "${CONF_lib}" ] && exit 39
+
+if [ -x ${d0}/${CONF_lib} ] ; then
+	. ${d0}/${CONF_lib}
 else
 	echo "MAYBE chmod a+x YOU-KONW-WTAH"
 	exit 57
@@ -151,8 +155,9 @@ case "${mode}" in
 		exit 97
 	;;
 	3|4) 
-		#TODO:main-oksan kanssa testaus josqs (merd2+exp2) (tai 1take olisi kanssa)
+		#VAIH:main-oksan kanssa testaus josqs (merd2+exp2) (tai 1take olisi kanssa)
 	
+		#TODO:7th-oksan kanssa myös jnknlaiset testit (4 ja e)
 		[ -v CONF_default_arhcive3 ] || exit 66
 		e22_z1 ${CONF_hashfile3}
 
