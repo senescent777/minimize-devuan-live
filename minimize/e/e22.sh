@@ -292,18 +292,23 @@ function e22_home_pre() {
 	#e22_home() ja e22_z3() liittyisivät aiheeseen
 
 	#291126:turha exclude jo? miten nykyään pitäisi mennä rajauksien?
-	${srat} --exclude "changedns*"  --exclude "*.sh" -rvf ${1} ${CONF_DIR2}
+	${scm} -R a+r ${CONF_DIR2}
+	${sr0} --exclude "changedns*"  --exclude "*.sh" -rvf ${1} ${CONF_DIR2}
 	csleep 10
+	#TODO:scm takaisinp kanssa
+
+	dqb "2ND GALF OF HOME_PRE"
+	csleep 1
 
 	#tämän kanssa vähitellen jotain?
 	for t in $(find ~ -type f -name merd2.sh | head -n 1) ; do
-		${srat} -rvf ${1} ${t}
+		${sr0} -rvf ${1} ${t}
 	done	
 
 	#config.tar.bz2
 
 	for t in $(find ~ -type f -name ${4} -or -name "xorg.conf*" ) ; do 
-		${srat} -rvf ${1} ${t}
+		${sr0} -rvf ${1} ${t}
 	done
 
 	dqb "home.pre.-donr"
@@ -323,13 +328,13 @@ function e22_home() {
 	csleep 1
 	local f
 
-	${srat} -rvf ${1} ${2}/../${3}
-	local t=$(${srat} -tf ${1} | grep ${3} | wc -l)
+	${sr0} -rvf ${1} ${2}/../${3}
+	local t=$(${sr0} -tf ${1} | grep ${3} | wc -l)
 	[ ${t} -lt 1 ] && exit 72
 	csleep 1
 
 	t=$(echo ${2} | tr -d -c 0-9a-zA-Z/ | cut -d / -f 1-5)
-	${srat} --exclude "*.deb" --exclude "*.conf" --exclude olds -rvf ${1} /home/stubby ${t}
+	${sr0} --exclude "*.deb" --exclude "*.conf" --exclude olds -rvf ${1} /home/stubby ${t}
 
 	#180796: ${TARGET_TPX} käyttöön tähän? tartteeko?
 	csleep 1
@@ -343,11 +348,11 @@ function luca() {
 	[ -z "${1}" ] && exit 11
 	[ -s ${1} ] || exit 12
 
-	${srat} -rvf ${1} /etc/timezone /etc/localtime
+	${sr0} -rvf ${1} /etc/timezone /etc/localtime
 
 	local f
-	for f in $(find /etc -type f -name "local*" -and -not -name "*.202*" ) ; do ${srat} -rvf ${1} ${f} ; done
-	[ ${debug} -eq 1 ] && ${srat} -tf ${1} | grep local
+	for f in $(find /etc -type f -name "local*" -and -not -name "*.202*" ) ; do ${sr0} -rvf ${1} ${f} ; done
+	[ ${debug} -eq 1 ] && ${sr0} -tf ${1} | grep local
 }
 
 #(meneekö rules.* kohteeseen useamman kerran? ehkä)
@@ -375,12 +380,12 @@ function e22_acol() {
 	local g
 
 	for f in $(find /etc -type f -name "interfaces*" -and -not -name "*.202*" ) ; do 
-		${srat} -rvf ${1} ${f}
+		${sr0} -rvf ${1} ${f}
 	done
 
 	for f in $(${odio} find /etc -type f -name "rules*" -and -not -name "*.202*" ) ; do
 		if [ -s ${f} ] && [ -r ${f} ] ; then
-			${srat} -rvf ${1} ${f}
+			${sr0} -rvf ${1} ${f}
 		fi
 	done
 
@@ -393,20 +398,20 @@ function e22_acol() {
 
 	${scm} 0400 /etc/iptables/rules*
 	${scm} 0400 /etc/default/rules*
-	${srat} -rvf ${1} /etc/default/net*
+	${sr0} -rvf ${1} /etc/default/net*
 
 	case "${2}" in
 		wlan0)
-			${srat} -rvf ${1} /etc/wpa_supplicant
-			${srat} -tf ${1} | grep wpa
+			${sr0} -rvf ${1} /etc/wpa_supplicant
+			${sr0} -tf ${1} | grep wpa
 		;;
 		*)
 		;;
 	esac
 
 	if [ ${3} -gt 0 ] ; then
-		for f in $(find /etc -type f -name "stubby*" -and -not -name "*.202*" ) ; do ${srat} -rf ${1} ${f} ; done
-		for f in $(find /etc -type f -name "dns*" -and -not -name "*.202*" ) ; do ${srat} -rf ${1} ${f} ; done
+		for f in $(find /etc -type f -name "stubby*" -and -not -name "*.202*" ) ; do ${sr0} -rf ${1} ${f} ; done
+		for f in $(find /etc -type f -name "dns*" -and -not -name "*.202*" ) ; do ${sr0} -rf ${1} ${f} ; done
 	fi
 
 	ef=$(echo ${4} | tr -d -c 0-9)
@@ -419,7 +424,7 @@ function e22_acol() {
 		${scm} -R a+r /etc/sudoers.d
 		csleep 5
 
-		${srat} -rvf ${1} /etc/fstab /etc/sudoers.d/${CONF_enforce_prefix}*
+		${sr0} -rvf ${1} /etc/fstab /etc/sudoers.d/${CONF_enforce_prefix}*
 		csleep 5
 
 		${scm} 0440 /etc/sudoers.d/*
@@ -564,7 +569,7 @@ function e22_ext() {
 #	if [ -d ./sbin ] ; then
 #		${sco} -R root:root ./sbin 
 #		${scm} -R a-w ./sbin
-#		${srat} -rvf ${1} ./sbin
+#		${sr0} -rvf ${1} ./sbin
 #	fi
 #
 #	ls -las ${1}
@@ -578,7 +583,7 @@ function e22_ext() {
 	csleep 10
 	local f
 
-	c=$(${srat} -tf ${1} | grep resolv.conf.${st} | wc -l)
+	c=$(${sr0} -tf ${1} | grep resolv.conf.${st} | wc -l)
 	[ ${c} -gt 0 ] || exit 97
 	echo $?
 	
@@ -694,8 +699,8 @@ function e22_arch() {
 
 	for f in $(find . -type f -name "*pkgs*" | grep -v olds) ; do
 		if [ ${3} -eq 1 ]; then
-			dqb "SOON: ${srat} -rvf ${1} ${f}"
-			${srat} -rvf ${1} ${f}
+			dqb "SOON: ${sr0} -rvf ${1} ${f}"
+			${sr0} -rvf ${1} ${f}
 			csleep 1
 		fi
 
@@ -730,7 +735,7 @@ function e22_arch() {
 		${NKVD} ./${CONF_hashfile}*
 		${NKVD} ./*.tar
 	else
-		${srat} -rf ${1} ./*.deb ./${CONF_hashfile}* ./tim3stamp
+		${sr0} -rf ${1} ./*.deb ./${CONF_hashfile}* ./tim3stamp
 	fi
 
 	cd ${p}
@@ -807,7 +812,7 @@ function e22_rpg() {
 #	#toimiiko tuo exclude? jos ei ni jotain tarttis tehrä
 #	#... koko case pois käytöstä vaikka
 #	
-#	${srat} --exclude "${CONF_hashfile}*" --exclude "*pkgs*" -C ${d} -xvf ${1}
+#	${sr0} --exclude "${CONF_hashfile}*" --exclude "*pkgs*" -C ${d} -xvf ${1}
 #	[ $? -eq 0 ] && ${svm} ${1} ${1}.OLD
 #	csleep 1
 #
@@ -817,10 +822,10 @@ function e22_rpg() {
 #	cd ${2}
 #
 #	#sotkee sittenkin liikaa?
-#	#${srat} -rvf ${1} ./accept_pkgs* ./reject_pkgs* ./pkgs_drop
+#	#${sr0} -rvf ${1} ./accept_pkgs* ./reject_pkgs* ./pkgs_drop
 #		
-#	#for t in $(${srat} -tf ${1}) ; do #fråm update2.sh
-#	#	${srat} -uvf  ${1} ${t}
+#	#for t in $(${sr0} -tf ${1}) ; do #fråm update2.sh
+#	#	${sr0} -uvf  ${1} ${t}
 #	#done
 #		
 #	exit
@@ -840,7 +845,7 @@ function e22_cde() {
 	[ ${debug} -eq 1 ] && ls -las ${1}*
 	csleep 1
 
-	${srat} --exclude "*merd*" -jcvf ${1} ./*.sh ./pkgs_drop ./${3}/*.sh ./${3}/*pkgs*
+	${sr0} --exclude "*merd*" -jcvf ${1} ./*.sh ./pkgs_drop ./${3}/*.sh ./${3}/*pkgs*
 }
 
 function e22_z1() {
@@ -897,8 +902,9 @@ function e22_z2() {
 }
 
 function e22_z3() {
-	dqb "e22_z3()((( ${1}"
+	dqb "e22_z3()((( ${1} (( ${1} ))))))))))) ${3} ;;;"
 
+	#lisää trk mukaan?
 	[ -z "${1}" ] && exit 66
 	[ -s ${2} ] || exit 67
 	[ -z "${3}" ] && exit 68
@@ -915,12 +921,17 @@ function e22_z3() {
 		csleep 1
 	fi
 
-	${srat} -rvf ${2} ${3}
+	${sr0} -rvf ${2} ${3}
 	local t=$(dirname ${1})
+
+	dqb "2ND HALF 0F Z3"
+	csleep 1
 
 	${scm} go-w ${t}/*
 	${sco} -R 0:0 ${1}
-	${srat} -rvf ${2} ${1}*
+	${scm} -R a+r  ${t}/*
+
+	${sr0} -rvf ${2} ${1}*
 	${scm} go-r ${t}/*
 	csleep 1
 
@@ -943,23 +954,33 @@ function e22_sarram() {
 	dqb "pars_ok"
 	csleep 1
 
-	${srat} -rf ${1} /etc/init.d/net*
-	${srat} -rf ${1} /etc/rcS.d/S*net*
+	${sr0} -rf ${1} /etc/init.d/net*
+	${sr0} -rf ${1} /etc/rcS.d/S*net*
 	csleep 1
 	local f
 
+	dqb "XR0G"
+	csleep 1
+
 	for f in $(${odio} find /etc -type f -name "xorg*" -and -not -name "*.202*" ) ; do
-		${srat} -rvf ${1} ${f}
+		${scm} a+r ${f}
+		${sr0} -rvf ${1} ${f}
 	done
 
 	csleep 1
 	#display_manager
 
+	dqb "E ${2}"
+	csleep 1
+
 	for f in $(${odio} find /etc -type f -name "${2}*" -and -not -name "*.202*" ) ; do
-		${srat} -rvf ${1} ${f}
+		${scm} a+r ${f} #291126:TÄLLÄAISEN TUAHAN KJA HAIATALLISEN KIKKAILUN VOISI VÄLTTÄÄ KUNMHAN VAIN SRAT TOIMISI!!!
+		${sr0} -rvf ${1} ${f}
+		csleep 1
+		${scm} go-r ${f}
 	done
 
-	${srat} -rvf ${1} /etc/X11/default-display-manager
+	${sr0} -rvf ${1} /etc/X11/default-display-manager
 
 	#VAIH:jatkossa haetaan jostain muualta? ts kovolangoitettuja juttuja vähemmäksi ($d0 parempi?)
 	#VAIH:jotain kautta ne ./o/b/*.s - jutskat mukaan	
@@ -970,7 +991,7 @@ function e22_sarram() {
 
 	if [ -x /usr/sbin/ntpd ] ; then
 		for f in $(${odio} find /etc -type f -name "ntp*" ) ; do
-			${srat} -rvf ${1} ${f}
+			${sr0} -rvf ${1} ${f}
 			${sah6} ${f} >> ${3}
 		done
 
@@ -985,6 +1006,6 @@ function e22_stu() { #jatkosäätöä josqs (gpg --clearsign -u $pubkeyid mukaan
 	head -n 1 $1
 
 	echo "base64 -d << FOE | tar -jxv"
-	${srat} -jc ${2} | base64
+	${sr0} -jc ${2} | base64
 	echo "FOE"
 }
