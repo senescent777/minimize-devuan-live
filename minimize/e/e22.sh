@@ -902,7 +902,7 @@ function e22_z2() {
 }
 
 function e22_z3() {
-	dqb "e22_z3()((( ${1} (( ${1} ))))))))))) ${3} ;;;"
+	dqb "e22_z3()((( ${1} (( ${2} ))))))))))) ${3} ;;;("
 
 	#lisää trk mukaan?
 	[ -z "${1}" ] && exit 66
@@ -916,7 +916,6 @@ function e22_z3() {
 	csleep 1
 
 	if [ ! -s ${3} ] ; then
-		#120726:mitense exp3? mitå siitä?
 		${sr0} -tf ${2} | grep -v .tar | grep -v .deb > ${3}
 		csleep 1
 	fi
