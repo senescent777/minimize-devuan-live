@@ -54,9 +54,10 @@ function parse_opts_2() {
 }
 
 [ ${debug} -eq 1 ] && ls -las /etc/resolv.*
+CONF_lib=common_lib.sh
 
-if [ -x ${d0}/common_lib.sh ] ; then
-	. ${d0}/common_lib.sh
+if [ -x ${d0}/${CONF_lib} ] ; then
+	. ${d0}/${CONF_lib}
 	#[ $? -eq 0 ] || exit #tähänkö kosahtanut viime_aikoina?
 else
 	dqb "W33P1NG UND3RR G4L4CTU5"
@@ -76,7 +77,7 @@ else
 
 	#HUOM. nollaus vöib aiheuttaa sivuvaikutuksia
 	odio=""	
-	echo "MAYBE U SHOULD chmod a+x ${d0}/common_lib.sh"
+	echo "MAYBE U SHOULD chmod a+x ${d0}/${CONF_lib}"
 
 	function ocs() {
 		local t=$(${odio} which ${1})
@@ -223,8 +224,8 @@ function erp() {
 	done
 
 	if [ ! -z "${gg}" ] ; then
-		if [ -s ${1}/common_lib.sh.sig ] ; then
-			${gg} --verify ${d1}/common_lib.sh.sig
+		if [ -s ${1}/${CONF_lib}.sig ] ; then
+			${gg} --verify ${d1}/${CONF_lib}.sig
 			[ $? -eq 0 ] || exit 67
 		fi
 	fi
@@ -369,9 +370,9 @@ function cptp2() {
 	csleep 5
 	local u=0
 
-	if [ -f ${t}/common_lib.sh ] ; then #TODO:Const
-		if [ -s ${t}/common_lib.sh ] ; then
-			if [ -x ${t}/common_lib.sh ] ; then
+	if [ -f ${t}/${CONF_lib} ] ; then #VAIH:Const
+		if [ -s ${t}/${CONF_lib} ] ; then
+			if [ -x ${t}/${CONF_lib} ] ; then
 				u=1
 			fi
 		fi
@@ -384,7 +385,7 @@ function cptp2() {
 #		
 #			dqb "TRO: running mutilatetc.bash maY be necessary now to fix some things"
 #		else
-#			echo "n s 3x3cutabl3 as ${t}/common_lib.sh, needed 2 3nf0rc3 some things (how abt chmod?) "
+#			echo "n s 3x3cutabl3 as ${t}/${CONF_lib}, needed 2 3nf0rc3 some things (how abt chmod?) "
 #			sleep 67
 #		fi
 	else

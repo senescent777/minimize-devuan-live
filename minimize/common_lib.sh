@@ -441,9 +441,11 @@ function common_pp3() {
 	[ -z "${CONF_hashfile}" ] && exit 104
 
 	if [ ${q} -lt 1 ] ; then
-		${scm} a-wx ${r}/common_lib.sh
-		#TODO?: $0 jatkossa? tai siis mihin osoittaa?
-		#TODO:kirjaston_nimi -> Const?
+		[ -v CONF_lib ] || exit 105
+		[ -z "${CONF_lib}" ] && exit 106
+
+		${scm} a-wx ${r}/${CONF_lib}
+		#VAIH:kirjaston_nimi -> Const?
 	else
 		psqa ${1}/${CONF_hashfile}
 
@@ -509,9 +511,6 @@ function fromtend() {
 
 	export DEBIAN_FRONTEND=noninteractive
 
-	##ehtoa joutanee viilata vielä, odio:n ei-tyhjyys voisi määrätä jatkossa (TODO)
-	##if [ "${CONF_env}" != "TOOR" ] ; then
-	#if [ "${CONF_env}" == "DEFAULT" ] ; then
 	if [ ! -z "${odio}" ] ; then
 		dqb "${odio} -E ${sd0} --force-confold -i $@"
 		csleep 1
@@ -673,7 +672,7 @@ function CB01() {
 	gv=$(${odio} which gpgv)
 
 	#TODO?: $0 käyttöön vai ei? riippuu mihin osoittaa
-	[ -z "${gg}" ] && ${scm} a-wx ${1}/../common_lib.sh #$0 #josko näin kuitenkin?
+	[ -z "${gg}" ] && ${scm} a-wx ${1}/../${CONF_lib} #$0 #josko näin kuitenkin?
 
 	common_pp3 ${1} ${2}
 	dqb "common.lib.CB01() DONE"
@@ -714,7 +713,7 @@ function CB02() {
 	iptr=$(${odio} which iptables-restore)
 	ip6tr=$(${odio} which ip6tables-restore)
 	
-	[ -z "${ipt}" ] && ${scm} a-wx $(pwd)/common_lib.sh #tai $0 ?
+	[ -z "${ipt}" ] && ${scm} a-wx $(pwd)/${CONF_lib} #tai $0 ?
 	dqb "CB02() D0.N3"
 }
 
@@ -746,8 +745,6 @@ function check_binaries() {
 	E22_GM="${E22_GM},libbsd0,libcap2,libcap2-bin,libdb5.3,libtirpc-common,libtirpc3,iproute2"
 
 	E22_D="isc-dhcp-client,isc-dhcp-common"
-
-	#19926:miten dhcp-jutut nykyään? peellinen if? TODO?:selvitä?
 	[ "${CONF_iface}" == "eth0:1" ] || E22_GM="${E22_GM},${E22_D}"
 	E22_GM="${E22_GM},libpam0g,libcrypt1,libaudit1,libpam-modules-bin,libpam-modules"
 
@@ -1593,19 +1590,19 @@ gpo "$@"
 #	local t
 #	t=$(echo ${1} | cut -d "/" -f 1-5 | tr -d -c 0-9a-zA-Z/.)
 #
-#	if [ -f ${t}/common_lib.sh ] ; then
+#	if [ -f ${t}/${CONF_lib} ] ; then
 #		#onkohan tuossa kistuksessa pointtia?
-#		if [ -s ${t}/common_lib.sh.sig ] && [ ! -z "${gg}" ] ; then
-#			${gg} --verify ${t}/common_lib.sh.sig 
+#		if [ -s ${t}/${CONF_lib}.sig ] && [ ! -z "${gg}" ] ; then
+#			${gg} --verify ${t}/${CONF_lib}.sig 
 #			[ $? -eq 0 ] || echo "SHOULD HALT AND CATCH FIRE NOW"
 #		fi
 #
-#		if [ -x ${t}/common_lib.sh ] ; then
+#		if [ -x ${t}/${CONF_lib} ] ; then
 #			enforce_access $(whoami) ${t}
 #		
 #			dqb "TRO: running mutilatetc.bash maY be necessary now to fix some things"
 #		else
-#			dqb "n s 3x3cutabl3 as ${t}/common_lib.sh, needed 2 3nf0rc3 some things  "
+#			dqb "n s 3x3cutabl3 as ${t}/${CONF_lib}, needed 2 3nf0rc3 some things  "
 #		fi
 #		
 #	fi

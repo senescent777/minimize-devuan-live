@@ -32,8 +32,8 @@ function fallback() {
 	exit 67
 }
 
-if [ -x ${d0}/common_lib.sh ] ; then
-	. ${d0}/common_lib.sh
+if [ -x ${d0}/${CONF_lib} ] ; then
+	. ${d0}/${CONF_lib}
 else
 	echo "NO COMMON LIB"
 	exit 89
@@ -250,7 +250,7 @@ fi
 
 echo "BELLvM C0NTRA HUMAN1TAT3M"
 csleep 1
-${scm} 0555 ${d0}/common_lib.sh 
+${scm} 0555 ${d0}/${CONF_lib} 
 
 #tämäntyyppiselle if-blokille voisi tehdä fktion jos mahd
 dqb "${whack} xfce4-session 1n ... s3c5"

@@ -32,8 +32,12 @@ function fallback() {
 	exit 111
 }
 
-if [ -x ${d0}/common_lib.sh ] ; then
-	. ${d0}/common_lib.sh
+CONF_lib=common_lib.sh
+[ -v CONF_lib ] || exit 38
+[ -z "${CONF_lib}" ] && exit 39
+
+if [ -x ${d0}/${CONF_lib} ] ; then
+	. ${d0}/${CONF_lib}
 else
 	[ ${debug} -gt 0 ] && ls -las ${d0}
 	exit 55
@@ -375,6 +379,10 @@ el_loco ${c14} ${c13}
 
 #260626:passwd kanssa menee vähän mettään jos root-tunnuksella ajelllaan, tekisikö jotain ?
 if [ ${mode} -eq 1 ] || [ ${CONF_changepw} -eq 1 ] ; then
+	dqb "JUST VFORE MTILATE"
+	csleep 5
+	${odio} ${CONF_DIR2}/mutilatetc.bash ${CONF_dnsm}
+
 	${odio} passwd
 
 	if [ $? -eq 0 ] ; then
@@ -420,7 +428,7 @@ other_horrors
 dqb "AFTER THE HORROR"
 
 if [ "${CONF_env}" == "DEFAULT" ] ; then
-	${scm} 0555 ${d0}/common_lib.sh
+	${scm} 0555 ${d0}/${CONF_lib}
 	${d0}/import2.sh r ${d0} -v
 	echo $?
 fi
@@ -436,19 +444,22 @@ e_h $(whoami) ${d0}
 ${sco} 0:0 ${CONF_DIR2}/*
 ${scm} 0400 ${CONF_hashfile3}*
 
-#011126:1 ajokerta ei nykyään riitä?
+#011126:1 ajokerta ei nykyään riitä? tai siis jos mode ykkösellä tehtäisiin jatqssa (VAIH)
 #281126:missä tilanteissa mutilatetc tarttee ajaa? riittäisikö default_encv?
 
 if [ -x ${CONF_DIR2}/mutilatetc.bash ] && [ -v CONF_dnsm ] && [ "${CONF_env}" != "TOOR" ] ; then
+	dqb "JUST VFORE MTILATE"
+	csleep 5
+
 	${odio} ${CONF_DIR2}/mutilatetc.bash ${CONF_dnsm}
 else
 	echo "NOTHING LEFT TO MUTILATE"
 fi
 
 #ifup nykyään muuttelee tables-sääntöjä yhdellä jekulla joten ei erikseen tte käskyttää...
-#TODO:Const tuohon alle?
+#VAIH:Const tuohon alle?
 ${sipt} -L
-${scm} 0555 ${d0}/common_lib.sh
+${scm} 0555 ${d0}/${CONF_lib}
 ${scm} a-wx $0
 
 #tämä saattaa laukaista pakettien poistelun

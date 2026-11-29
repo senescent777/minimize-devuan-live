@@ -45,11 +45,11 @@ function parse_opts_2() {
 
 }
 
-dqb "SHOULD gg --veriFy ${d0}/common_lib.sh HERE, MAYBE?"
+dqb "SHOULD gg --veriFy ${d0}/${CONF_lib} HERE, MAYBE?"
 csleep 1
 
-if [ -x ${d0}/common_lib.sh ] ; then
-	. ${d0}/common_lib.sh
+if [ -x ${d0}/${CONF_lib} ] ; then
+	. ${d0}/${CONF_lib}
 else
 	#130526:else-haara peellinen joissain tilanteissa, ei poisteta
 
@@ -75,7 +75,7 @@ else
 	sleep 5
 	odio=$(which sudo)
 
-	echo "MAYBE U SHOULD chmod a+x ${d0}/common_lib.sh"
+	echo "MAYBE U SHOULD chmod a+x ${d0}/${CONF_lib}"
 	sleep 5
 
 	function check_binaries() {
@@ -139,7 +139,7 @@ else
 	exit 8
 fi
 
-echo "in case of trouble, \"chmod a-x common_lib.sh\" or \"chmod a-x \${distro}/lib.sh\" may help"
+echo "in case of trouble, \"chmod a-x ${CONF_lib}\" or \"chmod a-x \${distro}/lib.sh\" may help"
 csleep 1
 #HUOM. tähän ei "process_lib ${d}" , mennään coituksella toisella tavalla (ainakin jnkin aikaa)
 #211126:mitnkähän nykyään? , voisiko ottaa prosessoinnin jo käyttöön?
@@ -200,23 +200,23 @@ function cptp2() {
 	local t
 	t=$(echo ${1} | cut -d '/' -f 1-5 | tr -d -c 0-9a-zA-Z/.)
 
-	if [ -f ${t}/common_lib.sh ] ; then
+	if [ -f ${t}/${CONF_lib} ] ; then
 		#pointti?
-		if [ -s ${t}/common_lib.sh.sig ] && [ ! -z "${gg}" ] ; then
-			${gg} --verify ${t}/common_lib.sh.sig
+		if [ -s ${t}/${CONF_lib}.sig ] && [ ! -z "${gg}" ] ; then
+			${gg} --verify ${t}/${CONF_lib}.sig
 			[ $? -eq 0 ] || echo "SHOULD HALT AND CATCH FIRE NOW"
 		fi
 
 		ls -las /etc/res*
 		csleep 5
 
-		if [ -x ${t}/common_lib.sh ] ; then
+		if [ -x ${t}/${CONF_lib} ] ; then
 			enforce_access $(whoami) ${t}
 			csleep 5
 
 			dqb "1MP,2: running mutilatetc.bash maY be necessary now to fix some things"
 		else
-			dqb "n s t as ${t}/common_lib.sh, needed 2 3nf0rc3 some things  "
+			dqb "n s t as ${t}/${CONF_lib}, needed 2 3nf0rc3 some things  "
 		fi
 
 		ls -las /etc/res*
