@@ -828,6 +828,7 @@ function check_binaries() {
 	fi
 
 	#HUOM.30626:kts. pre_enforce() kommentit
+	#HUOM.281126:/bin/tar mukaan ao. listaan? 
 	[ "${CONF_env}" == "TOOR" ] || CB_LIST1="$(${odio} which halt) $(${odio} which reboot) /usr/bin/which ${sifu} ${sifd}"
 	dqb "second half of c_bin_1"
 	
