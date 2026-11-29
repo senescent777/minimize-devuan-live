@@ -128,7 +128,7 @@ function fix_sudo() {
 	sco="${odio} ${sco} "
 	scm="${odio} ${scm} "	
 
-	if [ "${CONF_env}" == "DEFAULT" ] ; then #!VED jatkossa?
+	if [ "${CONF_env}" == "DEFAULT" ] ; then #!VED jatkossa? vai kokonaan ehto pois?
 		dqb "1NNERMöST"
 
 		${sco} -R 0:0 /etc/sudoers.d
@@ -291,6 +291,8 @@ function check_bin_0() {
 
 	gg=$(${odio} which gpg)
 	gv=$(${odio} which gpgv)
+	fnid=$(${odio} which find)
+	fnid="${odio} ${fnid}"
 
 	if [ -v distro ] ; then 
 		dqb "DUSTRO OK"
