@@ -25,6 +25,8 @@ function gf() {
 
 gf ${CONF_hashfile3}
 
+#TODO:basename.- ja dirname- juttuja tuohon alle nyt ei hyvin
+#gh-itin-fnid-jutut mielellään siinä järjestyksessä että tablesin ehtii oikaista tarvottaessa
 
 c3=$(${fnid} ${CONF_dir2} -name "zxcv*" -type f -perm /o+w,g+w,u+w | wc -l)
 [ ${c3} -gt 0 ] && exit 105
