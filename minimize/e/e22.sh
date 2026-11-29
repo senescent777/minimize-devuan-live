@@ -227,7 +227,7 @@ function e22_config1() {
 	[ -f ${1}/${2} ] && mv ${1}/${2} ${1}/${2}.ÅLD
 
 	#miten se $rat ja -v , saisiko toimimaan josqs?
-	${sr0} --exclude "chromium*" -jcvf ${2} ./xorg.conf* ./.config
+	${sr0} --exclude "chromium*" --exclude "mozilla*" -jcvf ${2} ./xorg.conf* ./.config
 	csleep 6
 
 	[ -s ${2} ] || exit 99
@@ -277,22 +277,24 @@ function e22_home_pre() {
 	dqb "paks_ok"
 	csleep 1
 
+	#TODO:ftioksi ao. if-blokki?
 	if [ ${3} -eq 1 ] && [ -d ${2} ] ; then
 		e22_config1 ~ ${4}
 		${NKVD} ~/${5}		
 		e22_settings ${2}/.. ${5} ${CONF_default_arhcive3}
 	fi
 
-	#261126:riittää tuo e_f() ? vaiko lisää renkkaamista?
+	#291126:vissiin riittää tuo e_f()
 	e_final
 	
 	#VAIH?:pitäisi kai miettiä vähän, $d/$conf_dir2 alta ne .s tarkistuksien alaiseksi se kantava idea
 	#e22_home() ja e22_z3() liittyisivät aiheeseen
 
-	#161026:turha exclude jo? mitern nykyään pitäisi mennä rajauksien?
-	${srat} --exclude "changedns*" -rvf ${1} ${CONF_DIR2}
-	sleep 10
+	#291126:turha exclude jo? miten nykyään pitäisi mennä rajauksien?
+	${srat} --exclude "changedns*"  --exclude "*.sh" -rvf ${1} ${CONF_DIR2}
+	csleep 10
 
+	#tämän kanssa vähitellen jotain?
 	for t in $(find ~ -type f -name merd2.sh | head -n 1) ; do
 		${srat} -rvf ${1} ${t}
 	done	
